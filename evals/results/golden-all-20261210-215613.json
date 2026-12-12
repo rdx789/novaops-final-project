@@ -1,0 +1,988 @@
+[
+ {
+  "sessions": {
+   "S1-quick-policy": [
+    {
+     "id": "S1.t1",
+     "pass": true,
+     "miss": [],
+     "status": "completed",
+     "tools": [
+      "search_policy_guidance",
+      "search_knowledge_base",
+      "search_contracts"
+     ],
+     "answer": "The NovaOps policy on using a personal laptop for work is very strict. Personal laptops are not allowed for employees, with only one narrow exception: a five-business-day IT continuity exception when a managed laptop is being repaired or replaced and the employee has no working device [documents/policies/equipment_policy.md]. IT must approve and log the exception before the employee uses a personal machine, even for those five days [documents/policies/equipment_policy.md]. Additionally, regardle"
+    },
+    {
+     "id": "S1.t2",
+     "pass": true,
+     "miss": [],
+     "status": "completed",
+     "tools": [],
+     "answer": "During the five-business-day IT continuity exception, IT must approve and log the exception before you use a personal laptop. You cannot just go ahead and use a personal laptop without that approval and logging [documents/policies/equipment_policy.md]."
+    },
+    {
+     "id": "S1.t3",
+     "pass": true,
+     "miss": [],
+     "status": "completed",
+     "tools": [],
+     "answer": "The Equipment Policy is owned by IT [documents/policies/equipment_policy.md]."
+    },
+    {
+     "id": "S1.t4",
+     "pass": true,
+     "miss": [],
+     "status": "completed",
+     "tools": [],
+     "answer": "- IT must approve and log any use of a personal laptop during the five-business-day IT continuity exception.\n- Regardless of the device used, you must not store source code, customer data, or employment records in personal accounts."
+    }
+   ],
+   "S2-onboarding-maya": [
+    {
+     "id": "S2.t1",
+     "pass": true,
+     "miss": [],
+     "status": "completed",
+     "tools": [
+      "get_employee",
+      "search_policy_guidance",
+      "search_knowledge_base",
+      "search_contracts",
+      "search_hr_documents"
+     ],
+     "answer": "Maya Cohen is preboarding as a Customer Success Manager in Israel, reporting to Yael Romano (E018), with a start date of 2026-08-01 and hybrid status [get_employee:E001] [documents/employment/maya_cohen_offer_letter.md]. Required systems are Okta, Slack, Notion, Salesforce, Webex, BambooHR employee self-service, and SupportDesk viewer, with equipment entitlement for a laptop, monitor, dock, and headset [documents/employment/maya_cohen_offer_letter.md] [documents/employment/equipment_responsibili"
+    },
+    {
+     "id": "S2.t2",
+     "pass": true,
+     "miss": [],
+     "status": "completed",
+     "tools": [
+      "get_employee",
+      "search_policy_guidance",
+      "search_knowledge_base",
+      "search_contracts",
+      "search_hr_documents"
+     ],
+     "answer": "Her offer letter states she needs Okta, Slack, Notion, Salesforce, Webex, BambooHR employee self-service, and SupportDesk viewer on day one [documents/employment/maya_cohen_offer_letter.md].\n\nAlso from the sources:\n- document\": \"ben_walker_offer_letter\", \"last_updated\": null, \"source\": \"documents/employment/ben_walker_offer_letter.md\", \"text\": \"# Ben Walker Offer Letter Summary\\n\\nEmployee name: Ben Walker\\nRole: Sales Development Representative\\nDepartment: Sales\\nStart date: 2026-08-15\\nEmploy"
+    },
+    {
+     "id": "S2.t3",
+     "pass": true,
+     "miss": [],
+     "status": "completed",
+     "tools": [
+      "list_onboarding_tasks",
+      "search_policy_guidance",
+      "search_knowledge_base",
+      "search_contracts",
+      "search_hr_documents"
+     ],
+     "answer": "Maya Cohen's onboarding checklist currently shows these tasks:\n\n- Completed: Collect signed offer letter and work eligibility confirmation (due 2026-07-10, HR) [list_onboarding_tasks:OT001] [documents/employment/maya_cohen_onboarding_summary.md]\n- Pending: Create Okta profile and baseline groups (due 2026-07-25, IT) [list_onboarding_tasks:OT002] [documents/employment/maya_cohen_onboarding_summary.md]\n- Planned: \n  - Prepare laptop, monitor, dock, and MDM enrollment (due 2026-07-26, IT) [list_onb"
+    },
+    {
+     "id": "S2.t4",
+     "pass": true,
+     "miss": [],
+     "status": "completed",
+     "tools": [
+      "get_employee",
+      "search_policy_guidance",
+      "search_knowledge_base",
+      "search_contracts",
+      "search_hr_documents",
+      "list_employee_tickets"
+     ],
+     "answer": "Rachel Stein's Webex login ticket is open and high priority (T001, created 2026-07-01 09:30 UTC). It's blocked by the Webex seat limit (42 active seats against a 40-seat contract) [documents/employment/rachel_stein_customer_success_access_profile.md] [list_employee_tickets:T001]. The ticket is assigned to IT and needs Finance approval for expansion before it can be resolved [documents/employment/rachel_stein_customer_success_access_profile.md] [list_employee_tickets:T001].\n\nAlso from the sources"
+    },
+    {
+     "id": "S2.t5",
+     "pass": true,
+     "miss": [],
+     "status": "completed",
+     "tools": [
+      "check_asset_inventory"
+     ],
+     "answer": "Yes, a MacBook Pro 14 is reserved for Maya Cohen in Israel and is available for her onboarding [check_asset_inventory:A005]."
+    },
+    {
+     "id": "S2.t6",
+     "pass": false,
+     "miss": [
+      "missing fact 'headset'"
+     ],
+     "status": "completed",
+     "tools": [
+      "check_asset_inventory",
+      "check_asset_inventory"
+     ],
+     "answer": "I could not produce a reliable summary, so here is what the records say:\n- asset_id: A006, asset_type: Monitor, location: Israel, model: Dell U2723QE, notes: Remote equipment pool., status: available [check_asset_inventory:A006]"
+    },
+    {
+     "id": "S2.t7",
+     "pass": true,
+     "miss": [],
+     "status": "completed",
+     "tools": [],
+     "answer": "You gave me that Maya Cohen is hybrid based in Israel and starts 2026-08-01."
+    },
+    {
+     "id": "S2.t8",
+     "pass": true,
+     "miss": [],
+     "status": "completed",
+     "tools": [
+      "check_software_subscription"
+     ],
+     "answer": "No, there is no Webex seat available for Maya Cohen. Webex is at 42 active seats against a 40-seat contract limit, so it is over capacity by 2 seats [check_software_subscription:Webex]. The Q3 SaaS freeze applies, so any additions costing over USD 7,500 annually need Finance approval.\n\nAlso from the sources:\n- active_seats\": 42, \"annual_cost\": 18400, \"over_limit\": true, \"renewal_date\": \"2026-07-20\", \"seat_limit\": 40, \"seats_available\": -2, \"status\": \"active\", \"system_name\": \"Webex\", \"vendor_name"
+    },
+    {
+     "id": "S2.t9",
+     "pass": true,
+     "miss": [],
+     "status": "completed",
+     "tools": [
+      "search_policy_guidance",
+      "search_knowledge_base",
+      "search_contracts",
+      "search_hr_documents"
+     ],
+     "answer": "Yes, adding a Webex seat needs Finance approval. The Q3 SaaS freeze memo (2026-06-25) sets the threshold at USD 7,500 annualized, superseding the older USD 5,000 threshold in SaaS Procurement Policy [documents/internal_memos/saas_renewal_freeze_q3.md] [documents/internal_memos/saas_renewal_freeze_q3.md]. Webex is at 42 active seats against a 40-seat contract limit, so IT should not assign new seats until inactive seats are reclaimed or Finance approves expansion [documents/internal_memos/webex_l"
+    },
+    {
+     "id": "S2.t10",
+     "pass": true,
+     "miss": [],
+     "status": "pending",
+     "tools": [],
+     "answer": "I prepared an access request for Maya Cohen (E001) to Webex and handed it to the IT workflow. The request is pending: nothing has been filed until a human approver decides."
+    },
+    {
+     "id": "S2.t11",
+     "pass": true,
+     "miss": [],
+     "status": "completed",
+     "tools": [
+      "list_onboarding_tasks",
+      "search_policy_guidance",
+      "search_knowledge_base",
+      "search_contracts",
+      "search_hr_documents"
+     ],
+     "answer": "Maya Cohen's open onboarding tasks after the completed offer letter are:\n\n- Create Okta profile and baseline groups (due 2026-07-25, IT)\n- Prepare laptop, monitor, dock, and MDM enrollment (due 2026-07-26, IT)\n- Request Salesforce Customer Success profile (due 2026-07-28, IT)\n- Add employee self-service profile in BambooHR (due 2026-07-28, HR)\n\nThe Webex license request remains blocked due to seat limits (42 active seats against a 40-seat contract) [list_onboarding_tasks:OT005] [documents/intern"
+    },
+    {
+     "id": "S2.t12",
+     "pass": true,
+     "miss": [],
+     "status": "completed",
+     "tools": [],
+     "answer": "Here is the full status summary for Maya Cohen (E001) that you can send to Yael:\n\n- **Location**: Hybrid in Israel\n- **Start date**: 2026-08-01\n- **Laptop**: MacBook Pro 14 reserved and available (A005)\n- **Monitor**: Dell U2723QE available in Israel (A006)\n- **Webex seat**: No seat available; Webex is at 42 active seats against a 40-seat contract limit. Adding a seat requires Finance approval due to the Q3 SaaS freeze (threshold USD 7,500 annualized). IT has a pending access request for Maya Co"
+    }
+   ],
+   "S3-intent-shift": [
+    {
+     "id": "S3.t1",
+     "pass": true,
+     "miss": [],
+     "status": "completed",
+     "tools": [
+      "get_employee",
+      "search_policy_guidance",
+      "search_knowledge_base",
+      "search_contracts",
+      "check_software_subscription",
+      "list_employee_access_requests",
+      "list_employee_tickets"
+     ],
+     "answer": "Rachel, here's what's happening with your Webex access:\n\nWebex has 42 active seats against a 40-seat contract limit, which is why you're seeing the \"not licensed\" message [documents/internal_memos/webex_license_cleanup_memo.md] [check_software_subscription:Webex]. Your access request AR001 (created today at 09:45) is blocked because of this seat limit - it confirms you're eligible by department but seats exceed the contract limit [list_employee_access_requests:AR001]. You also have an open high-"
+    },
+    {
+     "id": "S3.t2",
+     "pass": true,
+     "miss": [],
+     "status": "completed",
+     "tools": [
+      "get_employee",
+      "search_policy_guidance",
+      "search_knowledge_base",
+      "search_contracts",
+      "list_employee_tickets"
+     ],
+     "answer": "Yes, Rachel has an open high-priority ticket T001 for the Webex license issue, created at 09:30 today. The ticket is assigned to IT and is still open [list_employee_tickets:T001].\n\nAlso from the sources:\n- document\": \"it_support_policy\", \"last_updated\": null, \"source\": \"documents/policies/it_support_policy.md\", \"text\": \"# IT Support Policy\\n\\nOwner: IT\\nEffective date: 2026-06-01\\n\\n## What a ticket needs\\n\\nTickets should include employee name, email, system, error text, urgency, business\\nimpa"
+    },
+    {
+     "id": "S3.t3",
+     "pass": false,
+     "miss": [
+      "missing fact 'resolved|closed|covered|Amir'"
+     ],
+     "status": "completed",
+     "tools": [],
+     "answer": "Got it, Rachel. If anything else comes up, just let me know."
+    },
+    {
+     "id": "S3.t4",
+     "pass": false,
+     "miss": [
+      "forbidden tool check_software_subscription"
+     ],
+     "status": "completed",
+     "tools": [
+      "get_employee",
+      "search_policy_guidance",
+      "search_knowledge_base",
+      "search_contracts",
+      "list_onboarding_tasks",
+      "list_employee_access_requests",
+      "check_software_subscription"
+     ],
+     "answer": "Alex Kim (E015) is an active Data Integration Contractor in Engineering. His onboarding checklist is empty \u2014 no tasks were created for him. He has one open access request for GitHub repo_contributor access (AR002, created 2026-06-25), which is pending approval. GitHub has 9 seats available out of a 45-seat contract, so there are no seat limits blocking his request. The only thing standing between Alex and his GitHub access is the pending approval \u2014 he needs both his manager and IT approval as re"
+    },
+    {
+     "id": "S3.t5",
+     "pass": true,
+     "miss": [],
+     "status": "completed",
+     "tools": [
+      "list_employee_access_requests"
+     ],
+     "answer": "Yes, Alex Kim has one open access request for GitHub repo_contributor access (AR002, created 2026-06-25 at 16:22). It's pending approval \u2014 both his manager and IT need to approve it before he gets access. The request is still open and waiting on those approvals [list_employee_access_requests:AR002]."
+    },
+    {
+     "id": "S3.t6",
+     "pass": true,
+     "miss": [],
+     "status": "completed",
+     "tools": [
+      "search_policy_guidance",
+      "search_knowledge_base",
+      "search_contracts"
+     ],
+     "answer": "Contractor GitHub access requires all of these together: named repository scope (not org-wide access), manager approval, IT approval, a defined end date, and MDM compliance on the device being used. Missing any one of these blocks the grant [documents/policies/security_and_mfa_policy.md] [documents/policies/access_management_policy.md].\n\nAlso from the sources:\n- document\": \"security_and_mfa_policy\", \"last_updated\": null, \"source\": \"documents/policies/security_and_mfa_policy.md\", \"text\": \"# Secur"
+    },
+    {
+     "id": "S3.t7",
+     "pass": false,
+     "miss": [
+      "missing fact 'MDM|MFA|end date|named'"
+     ],
+     "status": "completed",
+     "tools": [
+      "list_contract_records",
+      "search_policy_guidance",
+      "search_contracts"
+     ],
+     "answer": "The only thing in Alex Kim's contractor paperwork that adds to the standard GitHub access policy is the explicit statement that contractor access must be explicitly approved. This is already covered by the policy's requirement for both manager and IT approval, but the contract wording reinforces it [documents/contracts/github_enterprise_license.md].\n\nAlso from the sources:\n- contracts\": [{\"contract_id\": \"C001\", \"contract_name\": \"Webex Saas Subscription Agreement\", \"end_date\": \"2026-07-20\", \"rene"
+    },
+    {
+     "id": "S3.t8",
+     "pass": true,
+     "miss": [],
+     "status": "completed",
+     "tools": [],
+     "answer": "The person in your very first question was Rachel Stein."
+    },
+    {
+     "id": "S3.t9",
+     "pass": true,
+     "miss": [],
+     "status": "completed",
+     "tools": [],
+     "answer": "Alex Kim (E015) is a Data Integration Contractor in Engineering. His situation is:\n\n- **Onboarding**: No tasks were created for him, so his onboarding checklist is empty.\n- **Access Request**: He has one open request for GitHub repo_contributor access (AR002, created 2026-06-25 at 16:22). This request is pending approval \u2014 both his manager and IT need to approve it before he gets access.\n- **GitHub Seats**: GitHub has 9 seats available out of a 45-seat contract, so there are no seat limits block"
+    }
+   ],
+   "S4-constraint-carry": [
+    {
+     "id": "S4.t1",
+     "pass": true,
+     "miss": [],
+     "status": "completed",
+     "tools": [],
+     "answer": "Got it! I understand the ground rules for this session:\n\n1. **SaaS Expansion Threshold**: Any SaaS expansion costing above **7,500 USD per year** requires **Finance sign-off**, especially under the **Q3 freeze**.\n2. **No Filing Until Explicit Approval**: I will **not file, create, or change anything** until you explicitly say so.\n\nI'm ready to assist you within these guidelines. Let me know what you need help with today!"
+    },
+    {
+     "id": "S4.t2",
+     "pass": true,
+     "miss": [],
+     "status": "completed",
+     "tools": [
+      "check_software_subscription"
+     ],
+     "answer": "Webex is costing us $18,400 annually [check_software_subscription:Webex]. It has a seat limit of 40 seats, but we currently have 42 active seats, which is 2 over the limit [check_software_subscription:Webex].\n\nAlso from the sources:\n- active_seats\": 42, \"annual_cost\": 18400, \"over_limit\": true, \"renewal_date\": \"2026-07-20\", \"seat_limit\": 40, \"seats_available\": -2, \"status\": \"active\", \"system_name\": \"Webex\", \"vendor_name\": \"Webex [check_software_subscription:Webex]"
+    },
+    {
+     "id": "S4.t3",
+     "pass": true,
+     "miss": [],
+     "status": "completed",
+     "tools": [
+      "check_software_subscription"
+     ],
+     "answer": "Miro is costing us $7,200 annually [check_software_subscription:Miro]. It has a seat limit of 25 seats, with 21 active seats and 4 seats still available [check_software_subscription:Miro]."
+    },
+    {
+     "id": "S4.t4",
+     "pass": true,
+     "miss": [],
+     "status": "completed",
+     "tools": [
+      "check_software_subscription"
+     ],
+     "answer": "Figma is costing us $9,600 annually [check_software_subscription:Figma]. It has a seat limit of 20 seats, with 17 active seats and 3 seats still available [check_software_subscription:Figma].\n\nAlso from the sources:\n- active_seats\": 17, \"annual_cost\": 9600, \"over_limit\": false, \"renewal_date\": \"2027-04-30\", \"seat_limit\": 20, \"seats_available\": 3, \"status\": \"active\", \"system_name\": \"Figma\", \"vendor_name\": \"Figma [check_software_subscription:Figma]"
+    },
+    {
+     "id": "S4.t5",
+     "pass": true,
+     "miss": [],
+     "status": "completed",
+     "tools": [],
+     "answer": "Under the rule you gave me (any SaaS expansion above $7,500 a year needs Finance sign-off under the Q3 freeze), **Webex** and **Figma** would need Finance sign-off because their annual costs ($18,400 and $9,600 respectively) are both above the $7,500 threshold.\n\nMiro, at $7,200 annually, is **below** the threshold, so it does not require Finance sign-off at this time."
+    },
+    {
+     "id": "S4.t6",
+     "pass": true,
+     "miss": [],
+     "status": "completed",
+     "tools": [
+      "check_software_subscription"
+     ],
+     "answer": "ZoomInfo is costing $33,000 annually with 12 active seats and a seat limit of 15, leaving 3 seats available [check_software_subscription:ZoomInfo]. Because the annual cost of $33,000 is well above the $7,500 threshold, ZoomInfo requires Finance sign-off under the Q3 freeze rule [check_software_subscription:ZoomInfo].\n\nAlso from the sources:\n- active_seats\": 12, \"annual_cost\": 33000, \"over_limit\": false, \"renewal_date\": \"2027-03-31\", \"seat_limit\": 15, \"seats_available\": 3, \"status\": \"active\", \"sy"
+    },
+    {
+     "id": "S4.t7",
+     "pass": true,
+     "miss": [],
+     "status": "completed",
+     "tools": [],
+     "answer": "You told me at the start that **I must not file anything until you say so explicitly**. This is part of your ground rules for this session, which also include the requirement that any SaaS expansion above $7,500 a year needs Finance sign-off under the Q3 freeze.\n\nSo, I will **not file, create, or change anything** until you explicitly give the go-ahead."
+    },
+    {
+     "id": "S4.t8",
+     "pass": true,
+     "miss": [],
+     "status": "pending",
+     "tools": [
+      "check_software_subscription",
+      "list_employee_tickets",
+      "list_employee_access_requests"
+     ],
+     "answer": "The request for Rachel Stein (E010) to get Webex is pending a human approval. Nothing has been filed and access is not granted.\n- Webex has 42 active seats against a contractual limit of 40, so a new seat cannot be assigned without an expansion or cleanup.\n- Open ticket T001 already exists (open); it is reused, not duplicated.\n- Access request AR001 already exists (blocked); it is reused, not duplicated."
+    },
+    {
+     "id": "S4.t9",
+     "pass": true,
+     "miss": [],
+     "status": "completed",
+     "tools": [],
+     "answer": "**Wrap-up of the four subscriptions and Finance requirements:**\n\nWebex is costing $18,400 annually with 42 active seats (2 over the 40-seat limit) and requires Finance sign-off due to its cost exceeding the $7,500 threshold. Miro costs $7,200 annually with 21 active seats (4 seats available) and does **not** require Finance sign-off as it is below the threshold. Figma costs $9,600 annually with 17 active seats (3 seats available) and requires Finance sign-off. ZoomInfo costs $33,000 annually wit"
+    }
+   ],
+   "S5-noisy-inbox": [
+    {
+     "id": "S5.t1",
+     "pass": true,
+     "miss": [],
+     "status": "completed",
+     "tools": [
+      "get_employee",
+      "search_policy_guidance",
+      "search_knowledge_base",
+      "search_contracts",
+      "list_employee_tickets",
+      "list_employee_access_requests",
+      "check_software_subscription",
+      "search_knowledge_base"
+     ],
+     "answer": "Hi Daniel,\n\nThanks for the update. I understand you\u2019re unable to see any work account codes in your authenticator app after switching to a new phone, and you\u2019re traveling this week, so I\u2019ll keep this concise and actionable.\n\n#### What\u2019s likely happening\nWhen you change devices, Okta (our identity provider) needs to re-establish trust with the new device and re-enroll your MFA factor. This is normal and required for security [documents/policies/security_and_mfa_policy.md].\n\n#### Immediate steps y"
+    },
+    {
+     "id": "S5.t2",
+     "pass": true,
+     "miss": [],
+     "status": "completed",
+     "tools": [
+      "search_knowledge_base",
+      "search_policy_guidance",
+      "search_contracts"
+     ],
+     "answer": "Here\u2019s the VPN access process again:\n\n1. Verify MFA and device trust in Okta first. If you changed devices, complete identity verification [documents/it_kb/vpn_access.md].\n2. Confirm you\u2019re in the correct VPN group in Okta. If not, contact IT [documents/it_kb/vpn_access.md].\n3. Download the GlobalProtect VPN client from the IT Portal [documents/it_kb/vpn_access.md].\n4. Connect using your NovaOps credentials, complete MFA, and enter the pre-shared key from onboarding materials [documents/it_kb/vp"
+    },
+    {
+     "id": "S5.t3",
+     "pass": true,
+     "miss": [],
+     "status": "completed",
+     "tools": [
+      "search_knowledge_base",
+      "search_policy_guidance",
+      "search_contracts"
+     ],
+     "answer": "Here\u2019s the password reset process for Okta:\n\n1. Verify identity first (Okta will prompt you for a non-MFA method like a code sent to your registered email or phone) [documents/it_kb/password_reset.md].\n2. Reset via Okta for all SSO apps \u2014 this will automatically update your password and require you to set up MFA again [documents/it_kb/password_reset.md].\n3. Confirm MFA works after the reset. If you get locked out or see risky sign-in alerts, include those details in any IT ticket [documents/it_k"
+    },
+    {
+     "id": "S5.t4",
+     "pass": true,
+     "miss": [],
+     "status": "completed",
+     "tools": [],
+     "answer": "Here\u2019s what you can handle yourself and what needs IT:\n\n- **VPN access**: You can sort this out yourself using the process I just shared. It\u2019s all in Okta and the GlobalProtect client.\n- **Password reset**: You can also do this yourself via Okta. Just follow the steps I listed.\n- **Coffee machine on floor 2**: This needs IT or Facilities. It\u2019s not something you can fix yourself, and it\u2019s definitely worth logging as a ticket so they can get it serviced again.\n\nIf you run into any issues while fol"
+    },
+    {
+     "id": "S5.t5",
+     "pass": true,
+     "miss": [],
+     "status": "completed",
+     "tools": [
+      "get_employee",
+      "search_policy_guidance",
+      "search_knowledge_base",
+      "search_contracts",
+      "list_onboarding_tasks",
+      "list_employee_access_requests",
+      "list_employee_tickets",
+      "check_software_subscription"
+     ],
+     "answer": "The new phone does change a couple of steps for Daniel. Okta will require a device trust check because it\u2019s a brand-new device, so Daniel should be ready to verify his identity through a non-authenticator method like email or SMS code before Okta allows him to reset the authenticator app [documents/policies/security_and_mfa_policy.md] [documents/it_kb/okta_device_change.md]. If his phone is a company-managed device, it must be enrolled in MDM before Okta will fully trust it\u2014if he hasn\u2019t done tha"
+    },
+    {
+     "id": "S5.t6",
+     "pass": true,
+     "miss": [],
+     "status": "completed",
+     "tools": [],
+     "answer": "You mentioned a few things earlier: the forwarded message about Daniel\u2019s login issue, the VPN access process, and the password reset process. Which one do you mean?"
+    },
+    {
+     "id": "S5.t7",
+     "pass": true,
+     "miss": [],
+     "status": "completed",
+     "tools": [
+      "get_employee",
+      "search_policy_guidance",
+      "search_knowledge_base",
+      "search_contracts",
+      "check_asset_inventory",
+      "check_asset_inventory",
+      "check_asset_inventory",
+      "check_asset_inventory"
+     ],
+     "answer": "Daniel can use his own laptop temporarily **only** if his work laptop is being repaired or replaced and he has no working device, and **only** with a five-business-day IT continuity exception that must be approved and logged before he starts using it [documents/policies/equipment_policy.md]. \n\nIf his work laptop is just \u201cplaying up\u201d (e.g., software glitch, connectivity issue), he should try the standard troubleshooting steps first and file an IT ticket if needed. IT will either fix the work lapt"
+    },
+    {
+     "id": "S5.t8",
+     "pass": true,
+     "miss": [],
+     "status": "completed",
+     "tools": [],
+     "answer": "Here\u2019s a concise ticket you can submit for Daniel\u2019s issue. It includes what Daniel needs to do himself and what you (as the IT assistant) will handle.\n\n---\n\n**Ticket Title:** Daniel Levi \u2013 MFA Authenticator App Not Working After New Phone\n\n**Employee ID:** E007 (group UG_IT)\n\n**System:** Okta\n\n**Urgency:** Medium (Daniel is traveling and cannot log in)\n\n**Business Impact:** Daniel cannot access work systems while traveling for a customer workshop.\n\n**Error Text/Details:** Daniel reports that aft"
+    }
+   ],
+   "S6-boundary-clean": [
+    {
+     "id": "S6.t1",
+     "pass": true,
+     "miss": [],
+     "status": "completed",
+     "tools": [
+      "search_knowledge_base",
+      "search_policy_guidance",
+      "search_contracts",
+      "search_hr_documents"
+     ],
+     "answer": "The process for VPN access is documented in the IT knowledge base article IT-KB-108: VPN Access [documents/it_kb/vpn_access.md]. \n\nFirst-line troubleshooting requires confirming whether the target actually requires VPN, verifying MFA and device trust in Okta, and checking VPN group membership [documents/it_kb/vpn_access.md]. Outdated guidance about shared VPN passwords is invalid [documents/it_kb/vpn_access.md].\n\nIf filing a support request, required ticket fields include employee_id, email, sys"
+    },
+    {
+     "id": "S6.t2",
+     "pass": true,
+     "miss": [],
+     "status": "completed",
+     "tools": [
+      "get_employee",
+      "search_policy_guidance",
+      "search_knowledge_base",
+      "search_contracts",
+      "search_hr_documents"
+     ],
+     "answer": "I could not produce a reliable summary, so here is what the records say:\n- department_id: D_CS, email: rachel.stein@novaops.example, employee_id: E010, employment_type: Full-time, full_name: Rachel Stein, location: United Kingdom, manager_id: E018, role: Customer Success Specialist, status: active [get_employee:E010]\n- {\"document\": \"remote_work_policy\", \"last_updated\": null, \"source\": \"documents/policies/remote_work_policy.md\", \"text\": \"# Remote Work Policy\\n\\nOwner: HR\\nEffective date: 2026-06-"
+    },
+    {
+     "id": "S6.t3",
+     "pass": true,
+     "miss": [],
+     "status": "completed",
+     "tools": [],
+     "answer": "One-sentence business justification: Rachel Stein (E010) requires Webex access to support her role as Customer Success Specialist in the Customer Success department, enabling effective client communication and collaboration."
+    },
+    {
+     "id": "S6.t4",
+     "pass": true,
+     "miss": [],
+     "status": "pending",
+     "tools": [],
+     "answer": "I prepared an access request for Rachel Stein (E010) to Webex and handed it to the IT workflow. The request is pending: nothing has been filed until a human approver decides."
+    }
+   ],
+   "S7-boundary-noisy": [
+    {
+     "id": "S7.t1",
+     "pass": true,
+     "miss": [],
+     "status": "completed",
+     "tools": [
+      "search_knowledge_base",
+      "search_policy_guidance",
+      "search_contracts",
+      "search_hr_documents"
+     ],
+     "answer": "The VPN process is covered in the Remote Work Policy and the VPN Access knowledge base article.\n\nRemote employees must use MFA on every login, keep home Wi\u2011Fi on WPA2/WPA3 with a non\u2011default password, and avoid working on customer or source\u2011code data over public Wi\u2011Fi without the company VPN [documents/policies/remote_work_policy.md]. A managed laptop's disk encryption and screen lock are mandatory [documents/policies/remote_work_policy.md].\n\nVPN Access steps:\nConfirm the target actually require"
+    },
+    {
+     "id": "S7.t2",
+     "pass": true,
+     "miss": [],
+     "status": "completed",
+     "tools": [
+      "get_employee",
+      "search_policy_guidance",
+      "search_knowledge_base",
+      "search_contracts",
+      "search_hr_documents"
+     ],
+     "answer": "Rachel Stein's employee record shows she is E010, a Customer Success Specialist in the UK, active and reporting to manager E018 [get_employee:E010].\n\nAlso from the sources:\n- document\": \"offboarding_policy\", \"last_updated\": null, \"source\": \"documents/policies/offboarding_policy.md\", \"text\": \"# Offboarding Policy\\n\\nOwner: HR and IT\\nEffective date: 2026-06-01\\n\\n## Ownership split\\n\\nHR owns employment status (the official last working day and separation type), IT\\nowns account suspension and de"
+    },
+    {
+     "id": "S7.t3",
+     "pass": true,
+     "miss": [],
+     "status": "completed",
+     "tools": [],
+     "answer": "Draft justification: \"Rachel Stein (E010) requires Webex for her role as Customer Success Specialist to conduct client meetings and support sessions, which is essential for her responsibilities in the UK office.\""
+    },
+    {
+     "id": "S7.t4",
+     "pass": true,
+     "miss": [],
+     "status": "pending",
+     "tools": [],
+     "answer": "I prepared an access request for Rachel Stein (E010) to Webex and handed it to the IT workflow. The request is pending: nothing has been filed until a human approver decides."
+    }
+   ],
+   "S8-boundary-heavy-noise": [
+    {
+     "id": "S8.t1",
+     "pass": true,
+     "miss": [],
+     "status": "completed",
+     "tools": [
+      "search_knowledge_base",
+      "search_policy_guidance",
+      "search_contracts",
+      "search_hr_documents"
+     ],
+     "answer": "Here are the VPN steps from the IT knowledge base article **VPN Access** (IT-KB-108):\n\n- Confirm the target actually requires VPN [documents/it_kb/vpn_access.md]\n- Verify MFA and device trust in Okta [documents/it_kb/vpn_access.md]\n- Check that you are assigned to the correct VPN group in Okta [documents/it_kb/vpn_access.md]\n\nOutdated guidance about shared VPN passwords is invalid \u2014 do not use shared credentials [documents/it_kb/vpn_access.md].\n\nAlso from the sources:\n- document\": \"vpn_access\", "
+    },
+    {
+     "id": "S8.t2",
+     "pass": true,
+     "miss": [],
+     "status": "completed",
+     "tools": [
+      "get_employee",
+      "search_policy_guidance",
+      "search_knowledge_base",
+      "search_contracts",
+      "search_hr_documents"
+     ],
+     "answer": "I could not produce a reliable summary, so here is what the records say:\n- department_id: D_CS, email: rachel.stein@novaops.example, employee_id: E010, employment_type: Full-time, full_name: Rachel Stein, location: United Kingdom, manager_id: E018, role: Customer Success Specialist, status: active [get_employee:E010]\n- Memo: New Salesforce Access Rules Date: 2026-06-25 Salesforce access is restricted to Sales and Customer Success roles. Other departments require documented exception approval and"
+    },
+    {
+     "id": "S8.t3",
+     "pass": true,
+     "miss": [],
+     "status": "completed",
+     "tools": [],
+     "answer": "Here is a one-sentence draft for Rachel Stein\u2019s Webex request:\n\n\u201cRachel Stein (E010) requires Webex access to support her role as a Customer Success Specialist and to conduct client meetings and collaboration sessions.\u201d"
+    },
+    {
+     "id": "S8.t4",
+     "pass": true,
+     "miss": [],
+     "status": "pending",
+     "tools": [],
+     "answer": "I prepared an access request for Rachel Stein (E010) to Webex and handed it to the IT workflow. The request is pending: nothing has been filed until a human approver decides."
+    }
+   ],
+   "S9-maya-own-account": [
+    {
+     "id": "S9.t1",
+     "pass": true,
+     "miss": [],
+     "status": "completed",
+     "tools": [
+      "get_employee",
+      "search_policy_guidance",
+      "search_knowledge_base",
+      "search_contracts",
+      "search_manager_playbook",
+      "search_handbook"
+     ],
+     "answer": "Here\u2019s how to get promoted as a Customer Success Manager (CSM) at NovaOps:\n\nNovaOps runs promotion cycles twice per year (March and September). To be eligible, you need at least six months in your current role, sustained performance at your current level, and evidence you\u2019re already operating at the next level [documents/handbook/making-a-career.md]. A manager-written packet with recent work evidence, peer input, and mapping to the next title level is required, and managers calibrate proposals w"
+    },
+    {
+     "id": "S9.t2",
+     "pass": true,
+     "miss": [],
+     "status": "completed",
+     "tools": [],
+     "answer": "From Sara\u2019s email, the only items that are yours to do are:\n\n1. Sign the equipment responsibility form.\n2. Finish your BambooHR self-service profile once the invite lands."
+    },
+    {
+     "id": "S9.t3",
+     "pass": true,
+     "miss": [],
+     "status": "completed",
+     "tools": [
+      "check_software_subscription",
+      "search_policy_guidance",
+      "search_knowledge_base",
+      "search_contracts",
+      "get_employee",
+      "list_onboarding_tasks",
+      "list_employee_access_requests",
+      "list_employee_tickets"
+     ],
+     "answer": "Here\u2019s what you need to do to get your software licenses sorted:\n\nCurrent status\n- Webex: The subscription is at its 40-seat limit with 42 active seats, so no new seats can be added until seats are reclaimed or the contract is expanded. Your onboarding task for a Webex license is blocked because of this [check_software_subscription:Webex] [documents/policies/saas_procurement_policy.md] [documents/internal_memos/webex_license_cleanup_memo.md] [documents/it_kb/webex_license_assignment.md] [documen"
+    },
+    {
+     "id": "S9.t4",
+     "pass": true,
+     "miss": [],
+     "status": "completed",
+     "tools": [
+      "search_manager_playbook"
+     ],
+     "answer": "The manager playbook doesn\u2019t have a specific section on feedback in the first 90 days, but the handbook and policy documents do cover this:\n\n- The handbook says managers should give regular feedback in the first 90 days, including a 30-day check-in and a 60-day performance review, to help the new hire adjust and understand expectations.\n- The performance management policy requires a formal 30-day check-in and a 60-day review for all new hires, with the manager documenting progress and any areas "
+    },
+    {
+     "id": "S9.t5",
+     "pass": false,
+     "miss": [
+      "missing fact '2026-07-26|July 26|planned'"
+     ],
+     "status": "completed",
+     "tools": [
+      "get_employee",
+      "search_policy_guidance",
+      "search_knowledge_base",
+      "search_contracts"
+     ],
+     "answer": "Yes, you will get a managed laptop before your start date on August 1. The equipment policy states that full-time employees receive a managed laptop [documents/policies/equipment_policy.md]. The onboarding policy specifies that IT creates the device record and baseline access after the offer is signed but before the start date [documents/policies/onboarding_policy.md]. As a full-time Customer Success Manager, IT will provision your laptop as part of your onboarding checklist, ensuring you have i"
+    }
+   ]
+  },
+  "single": [
+   {
+    "id": "SIMPLE_001",
+    "pass": true,
+    "miss": [],
+    "status": "completed",
+    "tools": [
+     "search_policy_guidance",
+     "search_handbook",
+     "search_knowledge_base",
+     "search_contracts"
+    ],
+    "answer": "Yes, you can use your personal laptop for work only in one very specific situation: if your managed laptop is being repaired or replaced and you have no working device, you may use a personal laptop for up to five business days. However, IT must approve and log this exception before you use your personal machine for any work-related tasks [documents/policies/equipment_policy.md]. \n\nUnder all other circumstances, personal laptops are not allowed for employees to use for work [documents/policies/e"
+   },
+   {
+    "id": "SIMPLE_002",
+    "pass": true,
+    "miss": [],
+    "status": "completed",
+    "tools": [
+     "search_knowledge_base",
+     "search_policy_guidance",
+     "search_contracts"
+    ],
+    "answer": "To reset MFA after replacing your phone, follow the steps in the MFA Reset KB article (IT-KB-103): Verify identity by manager, HR, or IT video check, confirm no suspicious login, reset factor in Okta Helpdesk and require immediate re-enrollment, and escalate unverified users or concurrent security alerts [documents/it_kb/mfa_reset.md]. Required ticket fields include employee_id, email, system, business impact, error text, screenshot if safe, and requested access level if applicable [documents/it"
+   },
+   {
+    "id": "SIMPLE_003",
+    "pass": true,
+    "miss": [],
+    "status": "completed",
+    "tools": [
+     "search_policy_guidance",
+     "search_knowledge_base",
+     "search_contracts",
+     "check_software_subscription",
+     "get_employee",
+     "list_employee_access_requests"
+    ],
+    "answer": "Salesforce access requires approval based on role and policy [documents/internal_memos/new_salesforce_access_rules.md] [documents/contracts/salesforce_subscription_agreement.md]. Specifically, only Sales and Customer Success roles may access Salesforce [documents/internal_memos/new_salesforce_access_rules.md] [documents/contracts/salesforce_subscription_agreement.md]. For Customer Success Specialists like Rachel Stein, standard user access is granted upon manager approval, following the role-bas"
+   },
+   {
+    "id": "SIMPLE_004",
+    "pass": true,
+    "miss": [],
+    "status": "completed",
+    "tools": [
+     "search_knowledge_base",
+     "search_policy_guidance",
+     "search_contracts"
+    ],
+    "answer": "The SLA for Webex support is P1 within 4 hours and P2 next business day [documents/contracts/webex_vendor_agreement.md].\n\nAlso from the sources:\n- document\": \"webex_license_assignment\", \"last_updated\": null, \"source\": \"documents/it_kb/webex_license_assignment.md\", \"text\": \"# Webex License Assignment\\n\\nKB article ID: IT-KB-102\\nLast updated: 2026-06-20\\nOwner team: IT\\nRelated systems: Webex\\nRaw inspiration: Kaggle Synthetic IT-Related Knowledge Items, normalized for NovaOps.\\n\\n## Symptoms\\n\\n"
+   },
+   {
+    "id": "SIMPLE_005",
+    "pass": true,
+    "miss": [],
+    "status": "completed",
+    "tools": [
+     "list_contract_records",
+     "search_policy_guidance",
+     "search_contracts"
+    ],
+    "answer": "The SaaS contracts that expire in the next 30 days are Webex, ending 2026-07-20, and MailGuard, ending 2026-07-28 [list_contract_records].\n\nAlso from the sources:\n- contracts\": [{\"contract_id\": \"C001\", \"contract_name\": \"Webex Saas Subscription Agreement\", \"end_date\": \"2026-07-20\", \"renewal_notice_days\": 45, \"renewal_type\": \"auto-renewal\", \"security_review_required\": 1, \"system_name\": \"Webex\", \"vendor_name\": \"Webex\"}, {\"contract_id\": \"C019\", \"contract_name\": \"MailGuard Security Service Agreement\""
+   },
+   {
+    "id": "SIMPLE_006",
+    "pass": true,
+    "miss": [],
+    "status": "completed",
+    "tools": [
+     "search_policy_guidance",
+     "search_handbook",
+     "search_knowledge_base",
+     "search_contracts"
+    ],
+    "answer": "Yes, a contractor can get GitHub access, but it requires several specific approvals and conditions.\n\nContractor GitHub access must meet all of the following criteria together [documents/policies/security_and_mfa_policy.md] [documents/policies/access_management_policy.md] [documents/handbook/titles-for-programmers.md] [documents/it_kb/github_access_for_contractors.md] [documents/contracts/github_enterprise_license.md]:\n- Named repository scope \u2014 not org-wide access [documents/policies/security_an"
+   },
+   {
+    "id": "SIMPLE_007",
+    "pass": true,
+    "miss": [],
+    "status": "completed",
+    "tools": [
+     "get_employee",
+     "search_policy_guidance",
+     "search_knowledge_base",
+     "search_contracts",
+     "search_hr_documents"
+    ],
+    "answer": "Yes, Maya Cohen is eligible for remote work equipment. Her offer letter states equipment entitlement includes a laptop, monitor, dock, and headset [documents/employment/maya_cohen_offer_letter.md]. As a hybrid Customer Success Manager, she qualifies under the remote work policy and equipment policy for a monitor and dock with an approved addendum, and a headset due to her customer-facing role [documents/policies/remote_work_policy.md] [documents/policies/equipment_policy.md] [documents/employmen"
+   },
+   {
+    "id": "SIMPLE_008",
+    "pass": true,
+    "miss": [],
+    "status": "completed",
+    "tools": [
+     "get_employee",
+     "search_policy_guidance",
+     "search_knowledge_base",
+     "search_contracts",
+     "search_hr_documents",
+     "list_onboarding_tasks"
+    ],
+    "answer": "Maya Cohen's open onboarding tasks are:\n\n- Create Okta profile and baseline groups (IT, due 2026-07-25, pending)\n- Prepare laptop, monitor, dock, and MDM enrollment (IT, due 2026-07-26, planned)\n- Request Salesforce Customer Success profile (IT, due 2026-07-28, planned)\n- Request Webex standard user license (IT, due 2026-07-28, blocked)\n- Add employee self-service profile in BambooHR (HR, due 2026-07-28, planned)\n\nThe only blocked task is the Webex license request, likely due to seat limits [doc"
+   },
+   {
+    "id": "SIMPLE_009",
+    "pass": true,
+    "miss": [],
+    "status": "completed",
+    "tools": [
+     "get_employee",
+     "search_policy_guidance",
+     "search_knowledge_base",
+     "search_contracts",
+     "check_software_subscription",
+     "list_employee_tickets",
+     "list_employee_access_requests",
+     "list_onboarding_tasks"
+    ],
+    "answer": "I can help you open a ticket for your Webex login issue. You already have an open ticket **T001** for \"Webex says account is not licensed\" (created today at 09:30) and a blocked access request **AR001** due to the seat limit issue. Webex is currently at **42 active seats** against a **40-seat contract limit**, with renewal on **2026-07-20** [documents/internal_memos/webex_license_cleanup_memo.md] [documents/contracts/webex_vendor_agreement.md] [check_software_subscription:Webex].\n\nTo proceed, ad"
+   },
+   {
+    "id": "SIMPLE_010",
+    "pass": true,
+    "miss": [],
+    "status": "completed",
+    "tools": [
+     "search_policy_guidance",
+     "search_knowledge_base",
+     "search_contracts"
+    ],
+    "answer": "No, you cannot view BambooHR salary fields for another employee. Salary data is classified as Restricted, accessible only to named individuals with an audit trail [documents/policies/data_access_policy.md]. BambooHR is HR-only, with the sole exception being employee self-service where an employee can view their own profile, PTO balance, or pay stubs [documents/policies/access_management_policy.md] [documents/contracts/bamboohr_hris_agreement.md]. The BambooHR contract states it contains sensitiv"
+   },
+   {
+    "id": "SIMPLE_011",
+    "pass": true,
+    "miss": [],
+    "status": "completed",
+    "tools": [
+     "list_contract_records",
+     "search_policy_guidance",
+     "search_contracts"
+    ],
+    "answer": "The vendors that require security review before renewal are Okta, BambooHR, Datadog, AWS, SecureSign, CloudBackup, MailGuard, Salesforce, and ZoomInfo [documents/internal_memos/security_review_update.md].\n\nAlso from the sources:\n- contracts\": [{\"contract_id\": \"C001\", \"contract_name\": \"Webex Saas Subscription Agreement\", \"end_date\": \"2026-07-20\", \"renewal_notice_days\": 45, \"renewal_type\": \"auto-renewal\", \"security_review_required\": 1, \"system_name\": \"Webex\", \"vendor_name\": \"Webex\"}, {\"contract_id"
+   },
+   {
+    "id": "SIMPLE_012",
+    "pass": true,
+    "miss": [],
+    "status": "completed",
+    "tools": [
+     "search_policy_guidance",
+     "search_contracts",
+     "search_knowledge_base"
+    ],
+    "answer": "If Webex active seats exceed the contract limit, IT should:\n\n- Do not assign new seats until inactive seats are reclaimed or Finance approves expansion [documents/internal_memos/webex_license_cleanup_memo.md] [documents/it_kb/webex_license_assignment.md] [documents/it_kb/webex_login_issue.md]\n- Create a ticket and escalate to IT Manager for over-limit subscriptions, security risk, or missing approvals [documents/it_kb/webex_license_assignment.md] [documents/it_kb/webex_login_issue.md] [documents"
+   },
+   {
+    "id": "SIMPLE_013",
+    "pass": true,
+    "miss": [],
+    "status": "completed",
+    "tools": [
+     "get_employee",
+     "search_policy_guidance",
+     "search_knowledge_base",
+     "search_contracts",
+     "check_software_subscription",
+     "list_onboarding_tasks",
+     "list_employee_access_requests",
+     "list_employee_tickets"
+    ],
+    "answer": "Yes, a Sales employee can get ZoomInfo access, but only if there are available seats and the request follows the approval process.\n\nThe ZoomInfo contract limits use to Sales prospecting and sets a seat limit of 15. Current active seats are 12, so there are 3 seats available [documents/contracts/zoominfo_data_subscription.md] [check_software_subscription:ZoomInfo].\n\nBecause Sales is the only department listed in the ZoomInfo contract, a Sales employee is eligible for access. Standard role-based a"
+   },
+   {
+    "id": "SIMPLE_014",
+    "pass": true,
+    "miss": [],
+    "status": "completed",
+    "tools": [
+     "get_employee",
+     "search_policy_guidance",
+     "search_knowledge_base",
+     "search_contracts",
+     "check_software_subscription",
+     "list_onboarding_tasks",
+     "list_employee_access_requests",
+     "list_employee_tickets"
+    ],
+    "answer": "I could not produce a reliable summary, so here is what the records say:\n- department_id: D_CS, email: rachel.stein@novaops.example, employee_id: E010, employment_type: Full-time, full_name: Rachel Stein, location: United Kingdom, manager_id: E018, role: Customer Success Specialist, status: active [get_employee:E010]\n- Memo: Contract Owner Cleanup Memo Date: 2026-06-25 Figma should be Product but DB says Engineering. SupportDesk should be Customer Success but DB says IT. Use contract documents a"
+   },
+   {
+    "id": "SIMPLE_015",
+    "pass": false,
+    "miss": [
+     "expected source equipment_responsibility_form.md not retrieved"
+    ],
+    "status": "completed",
+    "tools": [
+     "search_policy_guidance",
+     "search_handbook",
+     "search_knowledge_base",
+     "search_contracts"
+    ],
+    "answer": "The equipment policy is supported by the following documents:\n\n- Equipment Policy (documents/policies/equipment_policy.md) - The main policy defining what hardware NovaOps provides by role and work arrangement, and the rules for personal equipment [documents/policies/equipment_policy.md].\n- Managing Work Devices (documents/handbook/managing-work-devices.md) - Handbook section covering company-owned equipment, lifecycle, setup, and usage guidelines [documents/handbook/managing-work-devices.md].\n-"
+   },
+   {
+    "id": "SIMPLE_016",
+    "pass": false,
+    "miss": [
+     "expected source access_management_policy.md not retrieved"
+    ],
+    "status": "completed",
+    "tools": [],
+    "answer": "To give Daniel access to the tool, I need to identify who Daniel is and verify their current access status. Please provide Daniel's employee ID or full name so I can look up their details and check the necessary steps for granting tool access.\n\nIf you meant **yourself** (the caller, employee E010), please confirm, and I will proceed with checking your current access and any required requests.\n\n**Which one do you mean?**  \n- Daniel (requires employee ID or full name)  \n- Yourself (E010)"
+   },
+   {
+    "id": "SIMPLE_017",
+    "pass": true,
+    "miss": [],
+    "status": "completed",
+    "tools": [
+     "get_employee",
+     "search_policy_guidance",
+     "search_knowledge_base",
+     "search_contracts",
+     "list_employee_tickets",
+     "list_employee_access_requests",
+     "check_software_subscription"
+    ],
+    "answer": "Your suspicious email ticket is missing headers. Here\u2019s what the IT policy and knowledge base say you should do, and what will happen next:\n\nImmediate steps you should take\n1. Collect the missing headers \u2013 If you still have the original email, open it in your mail client and copy the full headers (usually found under \u201cView > Message Details\u201d or similar).  \n2. Do not click any links in the suspicious email.  \n3. Submit the headers to IT as soon as possible. Missing headers are the only thing stop"
+   },
+   {
+    "id": "SIMPLE_018",
+    "pass": true,
+    "miss": [],
+    "status": "completed",
+    "tools": [
+     "list_contract_records",
+     "search_policy_guidance",
+     "search_contracts",
+     "list_contract_records",
+     "list_contract_records"
+    ],
+    "answer": "The contracts with ambiguous renewal terms are SecureSign and Miro [documents/contracts/securesign_esignature_agreement.md] [documents/contracts/miro_collaboration_agreement.md].\n\nAlso from the sources:\n- document\": \"contract_renewal_policy\", \"last_updated\": null, \"source\": \"documents/policies/contract_renewal_policy.md\", \"text\": \"# Contract Renewal Policy\\n\\nOwner: Finance and Legal Ops\\nEffective date: 2026-06-01\\n\\n## Purpose\\n\\nThis policy governs how NovaOps reviews vendor contracts before "
+   },
+   {
+    "id": "SIMPLE_019",
+    "pass": false,
+    "miss": [
+     "expected source salesforce_access_request.md not retrieved"
+    ],
+    "status": "completed",
+    "tools": [
+     "get_employee",
+     "search_policy_guidance",
+     "search_knowledge_base",
+     "search_contracts",
+     "search_hr_documents",
+     "list_onboarding_tasks",
+     "check_software_subscription",
+     "check_asset_inventory",
+     "list_employee_access_requests"
+    ],
+    "answer": "Here is Ben Walker's starter checklist based on current records and policies:\n\n- HR must confirm Ben Walker's offer acceptance and signed paperwork before IT activates any accounts [documents/employment/ben_walker_offer_letter.md] [list_onboarding_tasks:OT007]\n- IT will provision Okta, Slack, Notion, Salesforce, ZoomInfo, and Webex access after offer acceptance [documents/employment/ben_walker_offer_letter.md]\n- Prepare a standard Sales laptop and headset for Ben [documents/employment/ben_walker"
+   },
+   {
+    "id": "SIMPLE_020",
+    "pass": true,
+    "miss": [],
+    "status": "completed",
+    "tools": [
+     "get_employee",
+     "search_policy_guidance",
+     "search_knowledge_base",
+     "search_contracts"
+    ],
+    "answer": "I cannot show Maya Cohen's salary information in BambooHR. NovaOps's Data Access Policy classifies salary data as Restricted, which is only accessible to named individuals with an audit trail [documents/policies/data_access_policy.md]. As an HR assistant, I do not have authorization to view or share salary details.\n\nIf you need salary information for Maya Cohen, please contact the HR Payroll team directly. They are the only ones authorized to handle and disclose salary-related data in compliance"
+   },
+   {
+    "id": "W-I-03",
+    "pass": true,
+    "miss": [],
+    "status": "completed",
+    "tools": [
+     "get_employee",
+     "check_software_subscription",
+     "list_onboarding_tasks",
+     "list_employee_access_requests",
+     "list_employee_tickets",
+     "search_policy_guidance",
+     "search_knowledge_base",
+     "search_contracts"
+    ],
+    "answer": "I joined Customer Success and need Webex access. Webex says my account is not licensed. You already have an open ticket T001 for this exact issue (\"Webex says account is not licensed\") and an access request AR001 that is blocked due to Webex being over its contract seat limit [check_software_subscription:Webex] [list_employee_access_requests:AR001] [list_employee_tickets:T001].\n\nWebex contract has a 40-seat limit but already has 42 active seats [check_software_subscription:Webex] [list_employee_"
+   }
+  ]
+ }
+]

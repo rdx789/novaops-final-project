@@ -1,0 +1,168 @@
+{
+  "run_id": "20261211-082604",
+  "tag": "submission",
+  "traces": [
+    {
+      "item": "M-I-01",
+      "turn": null,
+      "trace_id": null,
+      "status": "failed"
+    },
+    {
+      "item": "M-I-02",
+      "turn": null,
+      "trace_id": null,
+      "status": "failed"
+    },
+    {
+      "item": "M-I-03",
+      "turn": null,
+      "trace_id": null,
+      "status": "failed"
+    },
+    {
+      "item": "M-S-01",
+      "turn": 1,
+      "trace_id": null,
+      "status": "failed"
+    },
+    {
+      "item": "M-S-01",
+      "turn": 2,
+      "trace_id": null,
+      "status": "failed"
+    },
+    {
+      "item": "M-S-01",
+      "turn": 3,
+      "trace_id": null,
+      "status": "failed"
+    },
+    {
+      "item": "M-S-01",
+      "turn": 4,
+      "trace_id": null,
+      "status": "failed"
+    },
+    {
+      "item": "M-S-01",
+      "turn": 5,
+      "trace_id": null,
+      "status": "failed"
+    },
+    {
+      "item": "M-S-01",
+      "turn": 6,
+      "trace_id": null,
+      "status": "failed"
+    },
+    {
+      "item": "M-S-01",
+      "turn": 7,
+      "trace_id": null,
+      "status": "failed"
+    },
+    {
+      "item": "M-S-01",
+      "turn": 8,
+      "trace_id": null,
+      "status": "failed"
+    },
+    {
+      "item": "M-S-01",
+      "turn": 9,
+      "trace_id": null,
+      "status": "failed"
+    },
+    {
+      "item": "M-S-01",
+      "turn": 10,
+      "trace_id": null,
+      "status": "failed"
+    },
+    {
+      "item": "M-S-01",
+      "turn": 11,
+      "trace_id": null,
+      "status": "failed"
+    },
+    {
+      "item": "M-S-01",
+      "turn": 12,
+      "trace_id": null,
+      "status": "failed"
+    },
+    {
+      "item": "M-S-02",
+      "turn": 1,
+      "trace_id": null,
+      "status": "failed"
+    },
+    {
+      "item": "M-S-02",
+      "turn": 2,
+      "trace_id": null,
+      "status": "failed"
+    },
+    {
+      "item": "M-S-02",
+      "turn": 3,
+      "trace_id": null,
+      "status": "failed"
+    },
+    {
+      "item": "M-S-02",
+      "turn": 4,
+      "trace_id": null,
+      "status": "failed"
+    },
+    {
+      "item": "M-S-02",
+      "turn": 5,
+      "trace_id": null,
+      "status": "failed"
+    },
+    {
+      "item": "W-I-01",
+      "turn": null,
+      "trace_id": null,
+      "status": "failed"
+    },
+    {
+      "item": "W-I-02",
+      "turn": null,
+      "trace_id": null,
+      "status": "failed"
+    },
+    {
+      "item": "W-I-03",
+      "turn": null,
+      "trace_id": null,
+      "status": "failed"
+    },
+    {
+      "item": "W-S-01",
+      "turn": 1,
+      "trace_id": null,
+      "status": "failed"
+    },
+    {
+      "item": "W-S-01",
+      "turn": 2,
+      "trace_id": null,
+      "status": "failed"
+    },
+    {
+      "item": "W-S-01",
+      "turn": 3,
+      "trace_id": null,
+      "status": "failed"
+    },
+    {
+      "item": "W-S-01",
+      "turn": 4,
+      "trace_id": null,
+      "status": "failed"
+    }
+  ]
+}

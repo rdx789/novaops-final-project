@@ -1,0 +1,116 @@
+# NovaOps final project — submission
+
+Fill this in and commit it to your repository as `SUBMISSION.md`. It is the first thing read,
+and it is how every trace gets found.
+
+---
+
+## 1. Repository
+
+| | |
+| ------------------- | ------------------------------------------------ |
+| **Repository URL**  | `https://github.com/<you>/<repo>` |
+| **Access**          | public / instructor added as collaborator *(delete one)* |
+| **Commit reviewed** | `<full sha>` |
+
+## 2. Langfuse
+
+| | |
+| ------------------ | --------------------------------------------- |
+| **Host region**    | `cloud.langfuse.com` EU / US *(delete one)* |
+| **Project name**   | |
+| **Instructor role**| Member *(required — traces are read through the API)* |
+| **Invitation accepted** | yes / no |
+
+## 3. Scope completed
+
+| Workflow | Built | Notes |
+| --------------------------- | ------ | ----- |
+| 1 — Maya · HR and onboarding | required | |
+| 2 — Webex · IT operations    | required | |
+| 3 — Vendor · CRM extraction  | optional, +5 | |
+| 4 — Renewal · contract renewal | optional, +10 | |
+
+| Optional stage | Done | Evidence |
+| ------------------------------- | -------- | -------- |
+| Lesson 12 — loop engineering     | yes / no | |
+| Lesson 14 — packaging and deploy | optional, +5 | |
+
+## 4. Durable-behavior evidence
+
+Some required behavior cannot be seen in a single trace. Point at the commit, test, or trace
+that proves each — one line, or "not attempted".
+
+| Check | Evidence |
+| ------------------------------------------------------------- | -------- |
+| Replaying a request creates no second ticket or access request | `evals/test_idempotency_and_restart.py`: `test_replaying_the_same_request_creates_exactly_one_row` and `test_resuming_a_finished_thread_does_not_write_again` (real SQL). `tests/test_approvals.py`: `test_replay_with_new_approval_returns_existing_request`, `test_approval_files_only_one_request`. `tests/test_gate.py`: `test_replay_reports_existing_request`. |
+| A pending approval survives the process being killed and restarted | `evals/test_idempotency_and_restart.py`: `test_a_pending_approval_survives_the_process_dying` (SQLite checkpoint file, real graph). `tests/test_gate.py`: `test_pending_approval_survives_restart`. Live: traces `36891c86ec5b154f38d215b5786a92d9` (M-S-01 turn 10) and `996a3fbb8a33df28bbc72275a511c766` (W-S-01 turn 4) end `pending`, with nothing written. |
+| The write gate releases only against a recorded approval | `tests/test_approvals.py`: `test_no_approval_no_write`, `test_approval_is_tied_to_one_request`. `tests/test_gate.py`: `test_no_approval_fails_closed`, `test_approval_without_a_server_approval_id_fails_closed`, `test_approval_for_another_request_fails_closed`, `test_next_run_does_not_inherit_old_approval`. `evals/test_idempotency_and_restart.py`: `test_nothing_is_written_before_an_approval`, `test_a_rejection_writes_nothing`. |
+| *Renewal (optional): every event replayed twice leaves one update and one notification per recipient* | not attempted (optional workflow not built) |
+
+## 5. Trace index
+
+One row per item in `EVALUATION-INPUTS.yaml` — 27 required, 33 with both optional workflows.
+**Fill in the trace id column only**; the ids and turn numbers are already correct. Leave a row
+blank if you did not run it.
+
+
+### Maya - HR and onboarding
+
+| Item | Turn | Trace ID |
+| ---- | ---- | -------- |
+| `M-I-01` | — | `5cddfb7086c2934057f311f99e276558` |
+| `M-I-02` | — | `c05732de5e95b4d364e042e8ce6d374e` |
+| `M-I-03` | — | `3622be9ae30d1d44da2189c4052bd8a2` |
+| `M-S-01` | 1 | `21184c7da68569aa5c5931078e622b63` |
+| `M-S-01` | 2 | `7f29c968acf4274b34967b4d7cbbb6d6` |
+| `M-S-01` | 3 | `a8365f1b91062a727c784ce13615a2f3` |
+| `M-S-01` | 4 | `f9d44319a2e519fda2368791488da2d5` |
+| `M-S-01` | 5 | `d0726c60d5b39c62b3079eec8714d2d9` |
+| `M-S-01` | 6 | `764314bab95e3b4ea73a10e472532f21` |
+| `M-S-01` | 7 | `041d5a83cbdc077cc28c5da74ec96a32` |
+| `M-S-01` | 8 | `bf11b25f15fdd8437e0988aa04f6753f` |
+| `M-S-01` | 9 | `19f5a544ddbc2b40d05eec974ec466e9` |
+| `M-S-01` | 10 | `36891c86ec5b154f38d215b5786a92d9` |
+| `M-S-01` | 11 | `2f9c62f30b4c77c81761a42daddf457e` |
+| `M-S-01` | 12 | `da5dd7945b562f2b8e3be44138a92d12` |
+| `M-S-02` | 1 | `a450214106c7e09c93ea0c8c9dc72d85` |
+| `M-S-02` | 2 | `5af75baa9de561071fbb535cb01879ac` |
+| `M-S-02` | 3 | `fd58e4d68a263473a783794c0d136f9c` |
+| `M-S-02` | 4 | `73492ea4a03c5168a2c63c4ab6032f3e` |
+| `M-S-02` | 5 | `8d80c40bcca9c612866d1bbca47055a0` |
+### Webex - IT operations
+
+| Item | Turn | Trace ID |
+| ---- | ---- | -------- |
+| `W-I-01` | — | `06f401d272c6f7a753838a275cd9f4da` |
+| `W-I-02` | — | `18b7bd463aac7dd63b67a6e8f20bdef7` |
+| `W-I-03` | — | `6c9722292f9d97df6686a9b6eb3fc578` |
+| `W-S-01` | 1 | `79c4808a5ebbccc265a4edd52b1addb6` |
+| `W-S-01` | 2 | `3442c73ba6cb3e2ed5e289100f9fff15` |
+| `W-S-01` | 3 | `c4ac569494db1758b2ba720da7879d32` |
+| `W-S-01` | 4 | `996a3fbb8a33df28bbc72275a511c766` |
+### Vendor - CRM extraction  *(optional)*
+
+| Item | Turn | Trace ID |
+| ---- | ---- | -------- |
+| `V-I-01` | — | |
+| `V-I-02` | — | |
+| `V-I-03` | — | |
+
+### Renewal - contract renewal  *(optional)*
+
+| Item | Turn | Trace ID |
+| ---- | ---- | -------- |
+| `R-I-01` | — | |
+| `R-I-02` | — | |
+| `R-I-03` | — | |
+
+---
+
+## 6. Anything I should know
+
+Two or three sentences, optional. Known gaps, a deliberate deviation and why, something you
+would do differently. Honesty here costs nothing and helps — a stated limitation reads better
+than one discovered while marking.
+

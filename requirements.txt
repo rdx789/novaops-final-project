@@ -1,0 +1,17 @@
+boto3
+python-dotenv
+mcp<2
+faiss-cpu
+numpy
+pydantic
+langchain
+langchain-aws
+langgraph
+langchain-mcp-adapters
+langfuse>=4.10,<5
+pytest
+pytest-asyncio
+tenacity
+jsonschema
+pyyaml
+langgraph-checkpoint-sqlite
