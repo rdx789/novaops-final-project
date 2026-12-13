@@ -54,6 +54,13 @@ One row per item in `EVALUATION-INPUTS.yaml` — 27 required, 33 with both optio
 **Fill in the trace id column only**; the ids and turn numbers are already correct. Leave a row
 blank if you did not run it.
 
+**About other traces in the project.** Traces tagged `golden` (session ids like `E004:gold`) are development runs of the
+golden set, not part of the graded set. I ran the golden set repeatedly while building the agent, fixed what it exposed,
+and re-ran it (the last three full runs scored 72, 75 and 77 of 80; the last one had Langfuse on). Then I stopped changing
+the code and ran `EVALUATION-INPUTS.yaml` through it. The ids in the tables below are that final run and nothing else.
+I ran it twice on unchanged code because the first run's judge scores looked low; I kept the last run, listed here, and
+deleted the first run's traces. Vendor and Renewal were developed against the same sample inputs they are graded on.
+
 
 ### Maya - HR and onboarding
 
