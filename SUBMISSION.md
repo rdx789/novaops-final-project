@@ -28,8 +28,8 @@ and it is how every trace gets found.
 | --------------------------- | ------ | ----- |
 | 1 — Maya · HR and onboarding | required | |
 | 2 — Webex · IT operations    | required | |
-| 3 — Vendor · CRM extraction  | optional, +5 | |
-| 4 — Renewal · contract renewal | optional, +10 | |
+| 3 — Vendor · CRM extraction  | yes (optional, +5) | Standalone forced-tool extraction (`vendor/`), schema-validated; traces V-I-01 to V-I-03 in section 5; 23 offline tests. |
+| 4 — Renewal · contract renewal | yes (optional, +10) | Standalone stage machine on its own persistent SQLite copy of the seed (`renewal/`, not a LangGraph checkpointer); traces R-I-01 to R-I-03 in section 5; 25 offline tests. |
 
 | Optional stage | Done | Evidence |
 | ------------------------------- | -------- | -------- |
@@ -46,7 +46,7 @@ that proves each — one line, or "not attempted".
 | Replaying a request creates no second ticket or access request | `evals/test_idempotency_and_restart.py`: `test_replaying_the_same_request_creates_exactly_one_row` and `test_resuming_a_finished_thread_does_not_write_again` (real SQL). `tests/test_approvals.py`: `test_replay_with_new_approval_returns_existing_request`, `test_approval_files_only_one_request`. `tests/test_gate.py`: `test_replay_reports_existing_request`. |
 | A pending approval survives the process being killed and restarted | `evals/test_idempotency_and_restart.py`: `test_a_pending_approval_survives_the_process_dying` (SQLite checkpoint file, real graph). `tests/test_gate.py`: `test_pending_approval_survives_restart`. Live: traces `36891c86ec5b154f38d215b5786a92d9` (M-S-01 turn 10) and `996a3fbb8a33df28bbc72275a511c766` (W-S-01 turn 4) end `pending`, with nothing written. |
 | The write gate releases only against a recorded approval | `tests/test_approvals.py`: `test_no_approval_no_write`, `test_approval_is_tied_to_one_request`. `tests/test_gate.py`: `test_no_approval_fails_closed`, `test_approval_without_a_server_approval_id_fails_closed`, `test_approval_for_another_request_fails_closed`, `test_next_run_does_not_inherit_old_approval`. `evals/test_idempotency_and_restart.py`: `test_nothing_is_written_before_an_approval`, `test_a_rejection_writes_nothing`. |
-| *Renewal (optional): every event replayed twice leaves one update and one notification per recipient* | not attempted (optional workflow not built) |
+| *Renewal (optional): every event replayed twice leaves one update and one notification per recipient* | `renewal/scenario.py` (`run_scenario`) closes and reopens the SQLite file between every stage and replays the schedule, decision and provider-reply events twice. `tests/test_renewal.py` asserts one decision request, one vendor email, one contract update and one notification per blocked employee after the replays, and that conditional, rejected and ambiguous replies change no business rows. Live: traces `5092c2cfa69a28e18eb6025fa8164718` (R-I-01, applied), `b0993a8f00bd7eec0738efbda9805985` (R-I-02) and `8498faccb9a1cccd83371e9d2b091e5f` (R-I-03) each carry `replay_safe=true` and `no_write_unless_applied=true`. |
 
 ## 5. Trace index
 
@@ -94,18 +94,16 @@ blank if you did not run it.
 
 | Item | Turn | Trace ID |
 | ---- | ---- | -------- |
-| `V-I-01` | — | |
-| `V-I-02` | — | |
-| `V-I-03` | — | |
-
+| `V-I-01` | — | `5b0190dc65d726b851df876f5f2f5b63` |
+| `V-I-02` | — | `e06d605a27337e8f576f31cc03ae26de` |
+| `V-I-03` | — | `e8640a7455dfd375d798993414524caa` |
 ### Renewal - contract renewal  *(optional)*
 
 | Item | Turn | Trace ID |
 | ---- | ---- | -------- |
-| `R-I-01` | — | |
-| `R-I-02` | — | |
-| `R-I-03` | — | |
-
+| `R-I-01` | — | `5092c2cfa69a28e18eb6025fa8164718` |
+| `R-I-02` | — | `b0993a8f00bd7eec0738efbda9805985` |
+| `R-I-03` | — | `8498faccb9a1cccd83371e9d2b091e5f` |
 ---
 
 ## 6. Anything I should know

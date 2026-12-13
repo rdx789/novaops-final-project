@@ -3,6 +3,7 @@ the live agent with Langfuse tracing on, and record every trace id.
 
     .venv/bin/python -B evals/run_submission.py            # required workflows (maya, webex)
     .venv/bin/python -B evals/run_submission.py --all      # plus the optional vendor and renewal items, if present
+    .venv/bin/python -B evals/run_submission.py --only vendor   # just one workflow (vendor or renewal); fills only its empty cells
 
 Sessions replay every turn in order on ONE thread; inputs are one-shot, each on a NEW thread. Run it once on frozen
 code and do not tune against it. Trace ids go to evals/results/submission-<time>.json, and into the trace-index
@@ -29,13 +30,16 @@ from agent import app  # noqa: E402
 
 INPUTS = os.path.join(ROOT, "EVALUATION-INPUTS.yaml")
 SUBMISSION = os.path.join(ROOT, "SUBMISSION.md")
+STANDALONE = ("vendor", "renewal")  # no agent, no MCP server
 MCP_URL = os.environ.get("NOVAOPS_MCP_URL", "http://127.0.0.1:9876/mcp")
 
 
-def preflight() -> None:
+def preflight(needs_server: bool = True) -> None:
     """Fail before the first turn, not halfway through 27 of them."""
     if not app.tracing_on():
         sys.exit("Langfuse tracing is off: set LANGFUSE_PUBLIC_KEY, LANGFUSE_SECRET_KEY and LANGFUSE_BASE_URL in .env.")
+    if not needs_server:  # the vendor extractor is standalone: no MCP server, no agent
+        return
     try:
         urllib.request.urlopen(MCP_URL, timeout=5)
     except urllib.error.HTTPError as exc:  # a streamable-HTTP MCP endpoint answers a plain GET with 406: that means up
@@ -57,6 +61,34 @@ def run_item(graph, item_id: str, caller: dict, turns: list[tuple[int | None, st
     return rows
 
 
+def run_vendor_item(item: dict) -> list[dict]:
+    """One standalone extraction: the document is the input, there is no caller and no thread."""
+    from vendor import VendorExtractionError, extract_vendor_traced
+    try:
+        result, trace_id = extract_vendor_traced(item["document"], item["source_name"], extra={"scenario": item["id"]})
+        status = "completed"
+        print(f"{item['id']}: missing {len(result['missing_required_fields'])} {result['missing_required_fields']} trace {trace_id}", flush=True)
+    except VendorExtractionError as exc:
+        trace_id, status = None, "failed"
+        print(f"{item['id']}: FAILED {exc}", flush=True)
+    return [{"item": item["id"], "turn": None, "trace_id": trace_id, "status": status}]
+
+
+def run_renewal_item(item: dict, workflow: dict) -> list[dict]:
+    """One whole renewal for one provider reply: schedule, approval request, approval event, reply, then both events replayed."""
+    from renewal.scenario import run_scenario_traced
+    trigger, event = workflow["trigger"], workflow["internal_approval_event"]
+    try:
+        result, trace_id = run_scenario_traced(item["id"], item["fixture_id"], extra={"scenario": item["id"]},
+                                               as_of=trigger["as_of"], event_id=event["event_id"])
+        status = "completed"
+        print(f"{item['id']}: {result['outcome']} replay_safe={result['replay_safe']} changed={result['business_rows_changed']} trace {trace_id}", flush=True)
+    except Exception as exc:  # a failed item is reported and left blank, not allowed to stop the others
+        trace_id, status = None, "failed"
+        print(f"{item['id']}: FAILED {type(exc).__name__}: {str(exc)[:200]}", flush=True)
+    return [{"item": item["id"], "turn": None, "trace_id": trace_id, "status": status}]
+
+
 def fill_submission(rows: list[dict]) -> int:
     """Write each trace id into the empty cell of its row (`| `M-S-01` | 3 | |`). Rows already filled are left alone."""
     with open(SUBMISSION, encoding="utf-8") as fh:
@@ -75,15 +107,24 @@ def fill_submission(rows: list[dict]) -> int:
 
 
 def main() -> None:
-    include_optional = "--all" in sys.argv[1:]
+    args = sys.argv[1:]
+    only = args[args.index("--only") + 1] if "--only" in args else None
     with open(INPUTS, encoding="utf-8") as fh:
-        workflows = [w for w in yaml.safe_load(fh)["workflows"] if w["required"] or include_optional]
-    preflight()
+        workflows = [w for w in yaml.safe_load(fh)["workflows"] if (w["id"] == only if only else w["required"] or "--all" in args)]
+    if not workflows:
+        sys.exit(f"No workflow matches --only {only!r}; ids are maya, webex, vendor, renewal.")
+    preflight(needs_server=any(w["id"] not in STANDALONE for w in workflows))
     run_id = time.strftime("%Y%m%d-%H%M%S")
-    graph = app.build_app_graph(os.path.join(tempfile.mkdtemp(), "submission.db"))
+    graph = app.build_app_graph(os.path.join(tempfile.mkdtemp(), "submission.db")) if any(w["id"] not in STANDALONE for w in workflows) else None
     rows = []
     for workflow in workflows:
         for item in workflow.get("inputs", []):
+            if workflow["id"] == "vendor":
+                rows += run_vendor_item(item)
+                continue
+            if workflow["id"] == "renewal":
+                rows += run_renewal_item(item, workflow)
+                continue
             rows += run_item(graph, item["id"], item["caller"], [(None, item["message"])], run_id)
         for session in workflow.get("sessions", []):
             rows += run_item(graph, session["id"], session["caller"], [(t["n"], t["message"]) for t in session["turns"]], run_id)

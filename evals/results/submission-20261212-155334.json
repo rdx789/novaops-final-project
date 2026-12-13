@@ -1,0 +1,24 @@
+{
+  "run_id": "20261212-155334",
+  "tag": "submission",
+  "traces": [
+    {
+      "item": "R-I-01",
+      "turn": null,
+      "trace_id": null,
+      "status": "failed"
+    },
+    {
+      "item": "R-I-02",
+      "turn": null,
+      "trace_id": null,
+      "status": "failed"
+    },
+    {
+      "item": "R-I-03",
+      "turn": null,
+      "trace_id": null,
+      "status": "failed"
+    }
+  ]
+}

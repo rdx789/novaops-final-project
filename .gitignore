@@ -3,3 +3,4 @@ __pycache__/
 .env
 data/.rag-cache/
 .DS_Store
+data/.renewal/

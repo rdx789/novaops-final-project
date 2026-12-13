@@ -1,0 +1,24 @@
+{
+  "run_id": "20261212-155346",
+  "tag": "submission",
+  "traces": [
+    {
+      "item": "R-I-01",
+      "turn": null,
+      "trace_id": "5092c2cfa69a28e18eb6025fa8164718",
+      "status": "completed"
+    },
+    {
+      "item": "R-I-02",
+      "turn": null,
+      "trace_id": "b0993a8f00bd7eec0738efbda9805985",
+      "status": "completed"
+    },
+    {
+      "item": "R-I-03",
+      "turn": null,
+      "trace_id": "8498faccb9a1cccd83371e9d2b091e5f",
+      "status": "completed"
+    }
+  ]
+}
