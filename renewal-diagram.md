@@ -2,6 +2,12 @@
 
 A scheduler finds over-seat contracts and asks the approver. On approval a vendor email is queued. When the provider replies, one model call proposes a decision and code validates it. Only a clean, final, matching reply changes the database.
 
+**Kind:** standalone, asynchronous process. A schedule starts a run, then inbound events move it forward.
+
+`schedule()`, `handle_decision_event()` and `handle_provider_reply()` in `renewal/workflow.py` are separate entry points. Each stage is committed on its own, events are idempotent by id, and the run survives a process restart between stages. It does not use the agent or the graph.
+
+Limit: nothing runs it on its own. No cron job calls `schedule()`, no listener receives the approver's decision or the provider's email, and the email and notification adapters are mocks that read fixture files. `renewal/scenario.py` plays the schedule and the events in order to test it.
+
 ```mermaid
 flowchart TD
     A["Schedule<br/>over-seat contracts in the 90-day window"]:::code

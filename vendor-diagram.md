@@ -2,6 +2,10 @@
 
 One model call proposes a vendor record. Code decides everything else.
 
+**Kind:** standalone, synchronous feature. A document is handed to a function.
+
+`extract_vendor(document, source_name)` in `vendor/extract.py` takes the document text and returns the record with its follow-up questions in the same call. It raises `VendorExtractionError` if the record is invalid. It does not use the agent, the graph or the MCP server. It needs no database or state, and nothing happens after it returns.
+
 ```mermaid
 flowchart TD
     A["Source document<br/>email, form or transcript"]:::io
