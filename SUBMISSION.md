@@ -119,3 +119,16 @@ Two or three sentences, optional. Known gaps, a deliberate deviation and why, so
 would do differently. Honesty here costs nothing and helps — a stated limitation reads better
 than one discovered while marking.
 
+- **Renewal keeps its own database.** The agent's MCP server holds its database in memory and resets on restart, so the
+  Renewal workflow runs on a separate file-backed SQLite copy built from the same schema and seed. Its stages are a plain
+  state machine on tables, not a LangGraph checkpointer.
+- **Judges cover Maya and Webex only.** The Langfuse judges target the `turn`, `approval` and `handoff` spans, so Vendor and
+  Renewal traces carry deterministic scores instead (`schema_valid`, `missing_required_count`, `outcome_as_expected`,
+  `replay_safe`, `no_write_unless_applied`).
+- **Run-to-run noise.** Judge means moved between two runs of unchanged code (correctness 0.64 to 0.75). One golden check
+  (S3 turn 2, a missing `T001`) flips between runs, and I left SIMPLE_015 and SIMPLE_016 unfixed.
+- **Prompt tweak for Renewal.** The extractor first labelled a vague "we will follow up" reply as conditional; no write
+  happened either way. One prompt sentence fixed it, and it labelled all four sample replies correctly in 16 of 16 repeats.
+- **The pending approvals are intended.** M-S-01 turn 10 and W-S-01 turn 4 end `pending`: the write gate waits for the
+  user's approval, and nothing is written until it arrives.
+
