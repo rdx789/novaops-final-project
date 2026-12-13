@@ -9,18 +9,18 @@ and it is how every trace gets found.
 
 | | |
 | ------------------- | ------------------------------------------------ |
-| **Repository URL**  | `https://github.com/<you>/<repo>` |
-| **Access**          | public / instructor added as collaborator *(delete one)* |
-| **Commit reviewed** | `<full sha>` |
+| **Repository URL**  | `https://github.com/rdx789/novaops-final-project` |
+| **Access**          | public |
+| **Commit reviewed** | `cbaf48e099dcc6f6d853d5e098378ab564d3d28c` *(later commits change only this file)* |
 
 ## 2. Langfuse
 
 | | |
 | ------------------ | --------------------------------------------- |
-| **Host region**    | `cloud.langfuse.com` EU / US *(delete one)* |
-| **Project name**   | |
+| **Host region**    | `cloud.langfuse.com` EU |
+| **Project name**   | `novaops-final-project` |
 | **Instructor role**| Member *(required — traces are read through the API)* |
-| **Invitation accepted** | yes / no |
+| **Invitation accepted** | yes |
 
 ## 3. Scope completed
 
