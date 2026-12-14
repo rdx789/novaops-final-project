@@ -30,8 +30,9 @@ USER appuser
 # 0.0.0.0: a server bound to 127.0.0.1 inside a container is unreachable from another container.
 ENV MCP_HOST=0.0.0.0 MCP_PORT=9876
 EXPOSE 9876
-# 300 s: the first start embeds the whole corpus (about 3 minutes); later starts read the index from the volume.
-HEALTHCHECK --interval=15s --timeout=4s --start-period=300s --retries=5 \
+# 900 s: the first start embeds the whole corpus (3 to 9 minutes in testing, depending on throttling); later starts read
+# the index from the volume and are ready in seconds.
+HEALTHCHECK --interval=15s --timeout=4s --start-period=900s --retries=5 \
     CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9876/health', timeout=3)"
 CMD ["python", "server/server.py"]
 
