@@ -151,6 +151,35 @@ The interactive API page is at `http://localhost:8000/docs`. A handoff from Maya
 (IT staff only) and decided with `POST /approvals/resume` (`handoff_key` names the waiting request).
 Langfuse tracing is off in the containers unless you set `NOVAOPS_LANGFUSE=on` with the Langfuse keys.
 
+### On Windows (PowerShell)
+
+These are the same steps with Windows paths and PowerShell syntax. **I developed and tested on macOS only; this section is untested.**
+The only differences are the venv path (`.venv\Scripts\python`) and shell syntax. Git Bash can also run every command above unchanged.
+
+```powershell
+python -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+Copy-Item .env.example .env                              # then fill in your own AWS and Langfuse keys
+.venv\Scripts\python -B -m unittest discover -s tests -q   # offline tests: no network, no keys
+.venv\Scripts\python -B -m unittest discover -s evals -q
+
+cd server; ..\.venv\Scripts\python -B server.py           # MCP server on http://127.0.0.1:9876/mcp
+```
+
+Containers (Docker Desktop with Linux containers; put `LITELLM_MASTER_KEY=` and any long random value in `.env`):
+
+```powershell
+$env:GIT_SHA = (git rev-parse --short HEAD)
+docker compose up --build -d
+Invoke-RestMethod http://localhost:8000/ready
+Invoke-RestMethod http://localhost:8000/turn -Method Post -ContentType 'application/json' `
+  -Body '{"caller_id":"E004","thread_id":"t1","message":"What is the VPN setup process?"}'
+docker compose exec api env | Select-String '^AWS_'      # prints nothing: the API container holds no AWS variables
+docker compose down
+```
+
+If a dependency has no wheel for your Python version, install a Python version it supports (the project was run on 3.14).
+
 ## Repository map
 
 | Path | Contents |
