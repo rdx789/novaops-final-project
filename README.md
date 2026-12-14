@@ -53,6 +53,23 @@ Each row says what is claimed, the file that does it, and the test that checks i
 | Replaying any event leaves one update and one notification per recipient. Stages survive a process restart | [renewal/store.py](renewal/store.py), [renewal/ports.py](renewal/ports.py), [renewal/scenario.py](renewal/scenario.py) | [tests/test_renewal.py](tests/test_renewal.py) |
 | Email and notification go through ports, here mocks that read fixture files | [renewal/ports.py](renewal/ports.py) | [tests/test_renewal.py](tests/test_renewal.py) |
 
+### Packaging (Lesson 14: API, worker, containers)
+
+| Claim | Implemented in | Checked by |
+| ----- | -------------- | ---------- |
+| Thin HTTP entry points; malformed, blank, oversized or wrongly-scoped input is refused (422) before any agent code runs | [api/schemas.py](api/schemas.py), [api/app.py](api/app.py) | [tests/test_api.py](tests/test_api.py) |
+| Each terminal status maps to an honest HTTP code: `blocked` and `needs_human` are answers (200), `pending` is 202, `failed` is 503 with `Retry-After`, a slow turn is 504 | [api/app.py](api/app.py) (`STATUS_CODE`, module docstring) | [tests/test_api.py](tests/test_api.py) |
+| The agent code does not depend on HTTP: the API adapts a runtime that scripts can call directly | [api/runtime.py](api/runtime.py) | [tests/test_api.py](tests/test_api.py) (`RuntimeTests`) |
+| The caller's group comes from the directory over MCP, never from the request body | [server/server.py](server/server.py) (`caller_group`), [api/runtime.py](api/runtime.py) | [tests/test_api.py](tests/test_api.py) |
+| Bounded concurrency (work waits for a slot) and two clocks: a wait for a slot ends as 503, a slow turn as 504 and keeps its slot until it really ends | [api/app.py](api/app.py) (`run_bounded`) | [tests/test_api.py](tests/test_api.py) (`Limits`) |
+| `/health` is cheap and dependency-free; `/ready` asks MCP (and the gateway) on every call, so it can go red again. Neither spends a token | [api/app.py](api/app.py) | [tests/test_api.py](tests/test_api.py) (`Probes`) |
+| The approval decision has its own entry point, and a handoff is delivered by IT staff only | [api/app.py](api/app.py) (`/approvals/resume`, `/handoffs/deliver`), [api/runtime.py](api/runtime.py) | [tests/test_api.py](tests/test_api.py) |
+| Renewal runs as a separate worker entry point (event plane, not request plane), one database file per fixture on a volume, health by heartbeat | [worker/renewal_worker.py](worker/renewal_worker.py) | [tests/test_worker.py](tests/test_worker.py) |
+| Model calls can go through one LiteLLM gateway: `MODEL_BACKEND=gateway` in the agent seam and the forced-tool call | [agent/models.py](agent/models.py) (`get_model`), [forced_tool.py](forced_tool.py) | [tests/test_gateway.py](tests/test_gateway.py) |
+| The gateway has one approved alias and no wildcard route | [docker/gateway-config.yaml](docker/gateway-config.yaml) | [tests/test_containers.py](tests/test_containers.py) |
+| Only the gateway and MCP are given AWS variables; the API and worker get none. MCP keeps embedding access (retrieval embeds each query) | [compose.yaml](compose.yaml) | [tests/test_containers.py](tests/test_containers.py) |
+| Four images from one Dockerfile, non-root, tagged with the commit, requirements split per image, the API image has no corpus | [Dockerfile](Dockerfile), [docker/](docker/), [.dockerignore](.dockerignore) | [tests/test_containers.py](tests/test_containers.py) |
+
 ### Evaluation and observability
 
 | Claim | Implemented in | Checked by |
@@ -118,6 +135,22 @@ print(app.run_turn(graph, caller, db.caller_group(caller), "thread-1", "What is 
 The same entry points are used by [evals/run_submission.py](evals/run_submission.py), which can be run by item:
 `.venv/bin/python -B evals/run_submission.py --only vendor` (or `renewal`, `maya`, `webex`).
 
+### As containers (Lesson 14)
+
+Needs Docker with Compose v2 and the AWS keys and `LITELLM_MASTER_KEY` (any long random string) in `.env`.
+```bash
+export GIT_SHA=$(git rev-parse --short HEAD)           # the images are tagged with the commit they were built from
+docker compose up --build -d                           # mcp, gateway, api, worker
+curl -s localhost:8000/ready                           # {"status":"ready","mcp":"ok","gateway":"ok"}
+curl -s localhost:8000/turn -H 'content-type: application/json' \
+  -d '{"caller_id":"E004","thread_id":"t1","message":"What is the VPN setup process?"}'
+docker compose exec api env | grep -c AWS_             # 0: the API container holds no AWS variables, and still answers
+docker compose down                                    # add -v to also delete the volumes (checkpoints, renewal databases, index cache)
+```
+The interactive API page is at `http://localhost:8000/docs`. A handoff from Maya is delivered with `POST /handoffs/deliver`
+(IT staff only) and decided with `POST /approvals/resume` (`handoff_key` names the waiting request).
+Langfuse tracing is off in the containers unless you set `NOVAOPS_LANGFUSE=on` with the Langfuse keys.
+
 ## Repository map
 
 | Path | Contents |
@@ -126,7 +159,10 @@ The same entry points are used by [evals/run_submission.py](evals/run_submission
 | [server/](server/) | The MCP server: tools, SQLite database, retrieval index |
 | [vendor/](vendor/) | Vendor extraction |
 | [renewal/](renewal/) | Renewal workflow: store, ports, extractor, stages, scenario |
-| [forced_tool.py](forced_tool.py) | Shared Bedrock forced-tool call used by Vendor and Renewal |
+| [api/](api/) | The HTTP API: contract, status mapping, probes, and the runtime it adapts |
+| [worker/](worker/) | The Renewal worker |
+| [Dockerfile](Dockerfile), [compose.yaml](compose.yaml), [docker/](docker/) | Images (mcp, api, worker, gateway), the stack, per-image requirements, gateway config |
+| [forced_tool.py](forced_tool.py) | Shared forced-tool call used by Vendor and Renewal (Bedrock, or the gateway) |
 | [data/](data/) | The supplied seed database, documents, and workflow fixtures |
 | [tests/](tests/) | Offline unit tests |
 | [evals/](evals/) | Eval scripts, judges, and their tests; run results are in [evals/results/](evals/results/) |
@@ -137,6 +173,10 @@ The same entry points are used by [evals/run_submission.py](evals/run_submission
 - Renewal runs on its own file-backed SQLite copy of the seed. The agent's MCP server keeps its database in memory.
 - Nothing schedules Renewal or receives its events. The scenario runner plays them in order, and the email and notification adapters are mocks.
 - The Langfuse judges score Maya and Webex turns only. Vendor and Renewal traces carry deterministic scores.
-- There is no container or Compose definition yet (the optional Lesson 14 stage).
+- Containers: the MCP server keeps AWS embedding access, so "no application container holds model credentials" holds for the API and worker, not for MCP.
+- The caller id in a request is taken as given: the API has no authentication. A deployment would put it behind an identity layer that sets it.
+- The MCP server's business database is in memory (writes are lost when it restarts). Agent checkpoints and the Renewal databases are on volumes.
+- The Renewal worker is a demonstration: a timer, fixture events and mock adapters. Nothing deploys to a cloud; the stack runs on one machine with Compose.
+- A turn that times out (504) may still finish; the conversation should be checked before it is resent.
 
 More in section 6 of [SUBMISSION.md](SUBMISSION.md).

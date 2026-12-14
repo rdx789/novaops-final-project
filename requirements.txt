@@ -15,3 +15,8 @@ tenacity
 jsonschema
 pyyaml
 langgraph-checkpoint-sqlite
+# Lesson 14 stage: the HTTP API and the gateway client (the containers use docker/requirements-*.txt)
+fastapi==0.136.3
+uvicorn
+langchain-openai
+openai

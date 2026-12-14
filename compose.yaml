@@ -1,0 +1,99 @@
+# NovaOps stack: MCP server, LiteLLM gateway, agent API, Renewal worker.
+#
+#   GIT_SHA=$(git rev-parse --short HEAD) docker compose up --build -d
+#
+# Who holds what (each service lists exactly the variables it needs; nothing is passed with env_file, so a secret
+# reaches only the container that uses it):
+#   gateway  AWS model credentials, LITELLM_MASTER_KEY
+#   mcp      AWS credentials for the embedding model only (retrieval needs a query embedding per search)
+#   api      no AWS variables at all; the gateway key to call the gateway
+#   worker   no AWS variables at all; the gateway key to call the gateway
+# Values come from your .env (copy .env.example). Langfuse tracing is OFF unless you set NOVAOPS_LANGFUSE=on.
+
+name: novaops
+
+x-build: &build
+  context: .
+  args:
+    GIT_SHA: ${GIT_SHA:-dev}
+
+x-langfuse: &langfuse
+  NOVAOPS_LANGFUSE: ${NOVAOPS_LANGFUSE:-off}
+  LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:-}
+  LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY:-}
+  LANGFUSE_BASE_URL: ${LANGFUSE_BASE_URL:-https://cloud.langfuse.com}
+
+x-gateway-client: &gateway-client
+  MODEL_BACKEND: gateway
+  LITELLM_BASE_URL: http://gateway:4000
+  LITELLM_MODEL: novaops-approved
+  LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:?set LITELLM_MASTER_KEY in .env}
+
+services:
+  gateway:
+    image: novaops-gateway:${GIT_SHA:-dev}
+    build: {<<: *build, dockerfile: Dockerfile, target: gateway}
+    environment:
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:?set the AWS keys in .env}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:?set the AWS keys in .env}
+      AWS_REGION: ${AWS_REGION:-us-east-1}
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:?set LITELLM_MASTER_KEY in .env}
+    # No published port: only the api and the worker, on this compose network, may call it.
+    restart: unless-stopped
+
+  mcp:
+    image: novaops-mcp:${GIT_SHA:-dev}
+    build: {<<: *build, dockerfile: Dockerfile, target: mcp}
+    environment:
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:?set the AWS keys in .env}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:?set the AWS keys in .env}
+      AWS_REGION: ${AWS_REGION:-us-east-1}
+      BEDROCK_EMBEDDING_MODEL_ID: ${BEDROCK_EMBEDDING_MODEL_ID:-amazon.titan-embed-text-v2:0}
+    volumes:
+      - rag-cache:/app/data/.rag-cache
+    restart: unless-stopped
+
+  api:
+    image: novaops-api:${GIT_SHA:-dev}
+    build: {<<: *build, dockerfile: Dockerfile, target: api}
+    environment:
+      <<: [*gateway-client, *langfuse]
+      MCP_SERVER_URL: http://mcp:9876/mcp
+      MAX_CONCURRENCY: ${MAX_CONCURRENCY:-2}
+      REQUEST_TIMEOUT_SECONDS: ${REQUEST_TIMEOUT_SECONDS:-120}
+    ports:
+      - "127.0.0.1:8000:8000"   # the one published port, on loopback only
+    volumes:
+      - agent-data:/data/agent
+    # Readiness here (the image's own HEALTHCHECK is liveness). It goes unhealthy when MCP or the gateway is down and
+    # healthy again when they return; compose does not restart a container for being unhealthy, so the process stays up.
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=4)"]
+      interval: 15s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+    depends_on:
+      mcp: {condition: service_healthy}
+      gateway: {condition: service_healthy}
+    restart: unless-stopped
+    stop_grace_period: 30s      # longer than a turn needs to finish after SIGTERM
+
+  worker:
+    image: novaops-worker:${GIT_SHA:-dev}
+    build: {<<: *build, dockerfile: Dockerfile, target: worker}
+    environment:
+      <<: [*gateway-client, *langfuse]
+      RENEWAL_INTERVAL_SECONDS: ${RENEWAL_INTERVAL_SECONDS:-3600}
+      RENEWAL_FIXTURES: ${RENEWAL_FIXTURES:-webex_renewal_approved}
+    volumes:
+      - renewal-data:/data/renewal
+    depends_on:
+      gateway: {condition: service_healthy}
+    restart: unless-stopped
+    stop_grace_period: 30s
+
+volumes:
+  rag-cache:
+  agent-data:
+  renewal-data:

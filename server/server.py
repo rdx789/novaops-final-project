@@ -13,6 +13,7 @@ Pass --force to rebuild the saved FAISS index.
 """
 
 import argparse
+import os
 from datetime import date
 
 from mcp.server.fastmcp import Context, FastMCP
@@ -29,7 +30,17 @@ import rag
 # suppressing anything. Harmless to call on older versions.
 _FastMCPSettings.model_rebuild()
 
-mcp = FastMCP("novaops-assistant", host="127.0.0.1", port=9876)
+# Loopback by default; a container sets MCP_HOST=0.0.0.0 because a process bound to 127.0.0.1 inside a
+# container cannot be reached from another container.
+MCP_HOST = os.environ.get("MCP_HOST", "127.0.0.1")
+MCP_PORT = int(os.environ.get("MCP_PORT", "9876"))
+mcp = FastMCP("novaops-assistant", host=MCP_HOST, port=MCP_PORT)
+
+
+@mcp.custom_route("/health", methods=["GET"])
+async def health(request: Request) -> PlainTextResponse:
+    """Liveness for a platform probe: this process answers HTTP. No database or model call."""
+    return PlainTextResponse("ok")
 
 
 @mcp.tool()
@@ -98,6 +109,19 @@ def _require_own_or_staff(ctx: Context, tool: str, employee_id: str) -> None:
     if db.caller_group(caller) in ("UG_HR", "UG_IT") or (caller and caller == employee_id.strip()):
         return
     raise PermissionError(f"{tool} may only be used for your own employee id unless you are in HR or IT.")
+
+
+@mcp.tool()
+def caller_group(ctx: Context) -> str:
+    """Application use only, not for the model: the user group of the connected caller.
+
+    Takes no arguments. The answer comes from the X-Caller-Id header and the employees table, so an
+    API in front of the agent learns a caller's group from the directory, not from the request body.
+    An unknown caller is refused (fail closed)."""
+    group = db.caller_group(_caller_id(ctx))
+    if group is None:
+        raise PermissionError("Unknown caller.")
+    return group
 
 
 @mcp.tool()
@@ -330,5 +354,5 @@ if __name__ == "__main__":
     print("Loading shared retrieval index...")
     for collection, count in rag.warm_index(force=args.force).items():
         print(f"  {collection}: {count} source files")
-    print("NovaOps MCP server → http://127.0.0.1:9876/mcp  (Ctrl-C to stop)")
+    print(f"NovaOps MCP server → http://{MCP_HOST}:{MCP_PORT}/mcp  (Ctrl-C to stop)")
     mcp.run(transport="streamable-http")

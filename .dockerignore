@@ -1,0 +1,17 @@
+# Keep secrets, caches and development files out of every build context (and so out of every image layer).
+.env
+.env.*
+!.env.example
+.git
+.venv
+__pycache__
+*.pyc
+.idea
+.vscode
+data/.rag-cache
+data/.renewal
+checkpoints.sqlite*
+tests
+evals
+*.md
+!data/**/*.md

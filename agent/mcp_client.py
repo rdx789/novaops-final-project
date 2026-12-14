@@ -88,6 +88,12 @@ def _items(texts: list[str]) -> list[dict]:
     return [json.loads(text) for text in texts if text.strip()]
 
 
+def caller_group(caller_id: str) -> str:
+    """The caller's user group from the directory (server side), never from a request body. An unknown caller
+    raises ToolError("Unknown caller.")."""
+    return _run(caller_id, "caller_group", {})[0].strip()
+
+
 def lookup_manager(caller_id: str) -> bool:
     """The server-side manager rule. A failure stops the run; it never guesses 'not a manager'."""
     return _run(caller_id, "caller_is_manager", {})[0].strip().lower() == "true"

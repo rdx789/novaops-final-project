@@ -32,6 +32,12 @@ def should_retry(exc: BaseException) -> bool:
     validation or access errors: those would fail the same way again."""
     if isinstance(exc, ClientError):
         return exc.response.get("Error", {}).get("Code", "") in TRANSIENT_CODES
+    try:  # gateway backend: the request never reached the gateway, so nobody has retried yet
+        from openai import APIConnectionError
+        if isinstance(exc, APIConnectionError):  # APITimeoutError is a subclass
+            return True
+    except ImportError:
+        pass
     return isinstance(exc, (BotoConnectionError, ReadTimeoutError, ConnectionClosedError))
 
 
@@ -41,8 +47,18 @@ bedrock_retry = retry(retry=retry_if_exception(should_retry), stop=stop_after_at
                       wait=wait_exponential(multiplier=4, min=4, max=45), reraise=True)
 
 
-def get_model(**kwargs) -> ChatBedrockConverse:
-    """Read the settings at call time, so a missing one fails with a clear message, not at import."""
+def get_model(**kwargs):
+    """Read the settings at call time, so a missing one fails with a clear message, not at import.
+
+    MODEL_BACKEND=gateway sends every call to the LiteLLM gateway instead, so this process needs no AWS
+    model credentials: only the gateway holds them. max_retries=0 because the gateway owns the retry
+    budget (num_retries in gateway-config.yaml); SDK retries on top would multiply it."""
+    if os.environ.get("MODEL_BACKEND", "bedrock").strip().lower() == "gateway":
+        from langchain_openai import ChatOpenAI  # imported here so a Bedrock-only install does not need it
+        base = _require_env("LITELLM_BASE_URL").rstrip("/")
+        return ChatOpenAI(model=_require_env("LITELLM_MODEL"), base_url=f"{base}/v1",
+                          api_key=_require_env("LITELLM_MASTER_KEY"), temperature=0, max_retries=0,
+                          timeout=90, **kwargs)
     return ChatBedrockConverse(model=_require_env("BEDROCK_MODEL_ID"), region_name=_require_env("AWS_REGION"),
                                temperature=0, config=_BOTO, **kwargs)
 

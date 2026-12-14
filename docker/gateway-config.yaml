@@ -1,0 +1,15 @@
+# The one approved model alias. No wildcard route: a model id that is not listed here is refused with a 400, so the
+# applications cannot reach any other model through the gateway.
+model_list:
+  - model_name: novaops-approved
+    litellm_params:
+      model: bedrock/converse/us.amazon.nova-2-lite-v1:0   # keep in step with BEDROCK_MODEL_ID in .env.example
+      aws_region_name: os.environ/AWS_REGION
+
+litellm_settings:
+  drop_params: true        # parameters Bedrock does not take are dropped instead of failing the call
+  num_retries: 1           # the gateway owns the model retry budget; the applications set max_retries=0
+  request_timeout: 60      # a hung Bedrock call fails the attempt instead of holding the caller
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY   # the key the applications present; set in .env, never committed

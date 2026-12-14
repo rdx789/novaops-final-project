@@ -11,7 +11,7 @@ and it is how every trace gets found.
 | ------------------- | ------------------------------------------------ |
 | **Repository URL**  | `https://github.com/rdx789/novaops-final-project` |
 | **Access**          | public |
-| **Commit reviewed** | `cbaf48e099dcc6f6d853d5e098378ab564d3d28c` *(later commits change only this file)* |
+| **Commit reviewed** | `cbaf48e099dcc6f6d853d5e098378ab564d3d28c` *(the code that produced the traces in section 5. Later commits add documentation and the Lesson 14 packaging; they also add an optional gateway backend to `agent/models.py` and `forced_tool.py`, a `/health` route and a `caller_group` tool to `server/server.py`. The Bedrock path the traces used is the default and was not changed.)* |
 
 ## 2. Langfuse
 
@@ -34,7 +34,7 @@ and it is how every trace gets found.
 | Optional stage | Done | Evidence |
 | ------------------------------- | -------- | -------- |
 | Lesson 12 — loop engineering     | yes / no | |
-| Lesson 14 — packaging and deploy | optional, +5 | |
+| Lesson 14 — packaging and deploy | yes (optional, +5) | HTTP API (`api/`), Renewal worker (`worker/`), `Dockerfile` with four images, `compose.yaml`, one-alias LiteLLM gateway. Built and run locally with Docker Compose; not deployed to a cloud. Evidence in section 4. |
 
 ## 4. Durable-behavior evidence
 
@@ -47,6 +47,7 @@ that proves each — one line, or "not attempted".
 | A pending approval survives the process being killed and restarted | `evals/test_idempotency_and_restart.py`: `test_a_pending_approval_survives_the_process_dying` (SQLite checkpoint file, real graph). `tests/test_gate.py`: `test_pending_approval_survives_restart`. Live: traces `36891c86ec5b154f38d215b5786a92d9` (M-S-01 turn 10) and `996a3fbb8a33df28bbc72275a511c766` (W-S-01 turn 4) end `pending`, with nothing written. |
 | The write gate releases only against a recorded approval | `tests/test_approvals.py`: `test_no_approval_no_write`, `test_approval_is_tied_to_one_request`. `tests/test_gate.py`: `test_no_approval_fails_closed`, `test_approval_without_a_server_approval_id_fails_closed`, `test_approval_for_another_request_fails_closed`, `test_next_run_does_not_inherit_old_approval`. `evals/test_idempotency_and_restart.py`: `test_nothing_is_written_before_an_approval`, `test_a_rejection_writes_nothing`. |
 | *Renewal (optional): every event replayed twice leaves one update and one notification per recipient* | `renewal/scenario.py` (`run_scenario`) closes and reopens the SQLite file between every stage and replays the schedule, decision and provider-reply events twice. `tests/test_renewal.py` asserts one decision request, one vendor email, one contract update and one notification per blocked employee after the replays, and that conditional, rejected and ambiguous replies change no business rows. Live: traces `5092c2cfa69a28e18eb6025fa8164718` (R-I-01, applied), `b0993a8f00bd7eec0738efbda9805985` (R-I-02) and `8498faccb9a1cccd83371e9d2b091e5f` (R-I-03) each carry `replay_safe=true` and `no_write_unless_applied=true`. |
+| *Lesson 14 (optional): no application container holds model credentials; probes tell the truth; the approval survives a restart* | `tests/test_containers.py` reads `compose.yaml` and the `Dockerfile` (only `gateway` and `mcp` get AWS variables, the gateway has one alias and no wildcard, images are non-root and commit-tagged). `tests/test_api.py` (422 before the agent, status mapping, `/ready` re-checked on every call). Run with Docker Compose on one machine: the `api` and `worker` containers had no `AWS_*` variables and answered turns through the gateway (`docker compose exec api env \| grep -c AWS_` printed 0); the gateway answered the alias and refused the raw Bedrock id and `gpt-4o` with 400; stopping `mcp` turned `/ready` to 503 while `/health` stayed 200 and the API container was not restarted; a delivered handoff was approved and filed after `docker compose restart api`. These runs were done with Langfuse off, so they have no traces. |
 
 ## 5. Trace index
 
@@ -132,3 +133,8 @@ than one discovered while marking.
 - **The pending approvals are intended.** M-S-01 turn 10 and W-S-01 turn 4 end `pending`: the write gate waits for the
   user's approval, and nothing is written until it arrives.
 
+- **Lesson 14 limits.** The MCP container keeps AWS access for embeddings (each search embeds its query), so "no model
+  credentials" holds for the API and worker containers, not for MCP. The stack runs on one machine with Compose; it is not
+  deployed to a cloud, and the images were built for arm64 only. The API has no authentication (the caller id is taken as
+  given), and the MCP business database is in memory. The Renewal worker is a timer replaying fixtures with mock adapters.
+  The containers were exercised by hand and by file-reading tests; there is no automated test that starts Compose.

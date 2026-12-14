@@ -1,0 +1,6 @@
+# Renewal worker image: the Renewal workflow and its forced-tool model call (through the gateway).
+openai==3.68.0
+boto3==1.44.19
+python-dotenv==1.2.4
+langfuse==4.18.0
+jsonschema==4.26.0

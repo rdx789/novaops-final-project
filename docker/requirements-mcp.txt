@@ -1,0 +1,8 @@
+# MCP server image: retrieval and the business tools. Holds the corpus and the only AWS (embedding) access.
+mcp==1.30.0
+faiss-cpu==1.16.1
+numpy==2.5.5
+boto3==1.44.19
+python-dotenv==1.2.4
+PyYAML==6.0.4
+tenacity==9.2.1
