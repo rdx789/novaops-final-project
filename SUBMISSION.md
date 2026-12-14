@@ -36,6 +36,20 @@ and it is how every trace gets found.
 | Lesson 12 — loop engineering     | yes / no | |
 | Lesson 14 — packaging and deploy | yes (optional, +5) | HTTP API (`api/`), Renewal worker (`worker/`), `Dockerfile` with four images, `compose.yaml`, one-alias LiteLLM gateway. Built and run locally with Docker Compose; not deployed to a cloud. Evidence in section 4. |
 
+**Running it with Docker.** Needs Docker with Compose v2, and a `.env` (copy `.env.example`) holding your own AWS keys
+(Bedrock access to Nova 2 Lite and Titan embeddings, `us-east-1`) and a `LITELLM_MASTER_KEY` set to any long random string.
+```bash
+export GIT_SHA=$(git rev-parse --short HEAD)    # PowerShell: $env:GIT_SHA = (git rev-parse --short HEAD)
+docker compose up --build -d                    # mcp, gateway, api, worker; the first start takes 3 to 9 minutes (index build)
+curl -s localhost:8000/ready                    # {"status":"ready","mcp":"ok","gateway":"ok"}
+docker compose down -v                          # stop and delete the volumes
+```
+This runs the agent (Maya and Webex, at `http://localhost:8000/docs`), the MCP server, the gateway and the Renewal worker.
+Vendor has no endpoint; run it in the worker image (`docker compose exec worker python -c "from vendor import extract_vendor; ..."`).
+The evaluation scripts and tests are not in the images: run them on the host as in [README.md](README.md). The containers run with
+Langfuse off unless `NOVAOPS_LANGFUSE=on`, and the traces in section 5 come from the plain-Python run, not from Compose.
+Full commands, including Windows, are in the README.
+
 ## 4. Durable-behavior evidence
 
 Some required behavior cannot be seen in a single trace. Point at the commit, test, or trace
