@@ -4,6 +4,7 @@ fastapi==0.136.3
 uvicorn==0.55.0
 httpx==0.29.0
 pydantic==2.14.4
+langchain==1.5.2   # langfuse.langchain (tracing on) imports it; without it a traced turn fails with ModuleNotFoundError
 langchain-core==1.9.4
 langchain-aws==1.10.0
 langchain-openai==1.8.9
