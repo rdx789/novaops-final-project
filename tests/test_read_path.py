@@ -142,6 +142,13 @@ class CitationTests(unittest.TestCase):
     def test_no_valid_marker_means_nothing_cited(self):
         self.assertEqual(read.render("Six months [E7].", self.EVIDENCE)[1], [])
 
+    def test_ids_listed_in_citations_are_attached_when_the_text_has_no_marker(self):
+        text, cited = read.cite_from_field("Six months.", ["E2", "E9", "E2"], self.EVIDENCE)
+        self.assertEqual((text, cited), ("Six months. [policies/equipment_policy.md]", ["E2"]))
+
+    def test_citations_naming_no_evidence_cite_nothing(self):
+        self.assertEqual(read.cite_from_field("Six months.", ["E9"], self.EVIDENCE), ("Six months.", []))
+
     def test_fallback_says_only_what_the_records_say(self):
         text = read.extractive_fallback(self.EVIDENCE, ["monitor policy"])
         self.assertIn("[handbook/making-a-career.md]", text)
@@ -222,6 +229,14 @@ class GraphTurnTests(unittest.TestCase):
         out = self.graph(model, [self.plan()]).invoke({"messages": [HumanMessage("status of E001?")]}, run_config("E004", "UG_HR", "t2"))
         self.assertIn("could not produce a reliable summary", out["answer"])
         self.assertIn("OT005", out["answer"])
+
+    def test_ids_in_the_citations_field_save_an_answer_with_no_inline_marker(self):
+        model = ScriptedModel([call("list_onboarding_tasks", {"employee_id": "E001"}), AIMessage("draft")],
+                              Distilled(answer="Okta is pending and Webex is blocked at 42 of 40 seats.", citations=["E1"]))
+        out = self.graph(model, [self.plan()]).invoke({"messages": [HumanMessage("status of E001?")]}, run_config("E004", "UG_HR", "t2b"))
+        self.assertNotIn("could not produce a reliable summary", out["answer"])
+        self.assertIn("Webex is blocked at 42 of 40 seats.", out["answer"])
+        self.assertRegex(out["answer"], r"\[list_onboarding_tasks:[A-Za-z0-9_]+\]")
 
     def test_a_recap_uses_no_tools(self):
         model = ScriptedModel([AIMessage("You said Israel, starting 2026-08-01.")])

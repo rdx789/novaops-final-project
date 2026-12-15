@@ -11,7 +11,7 @@ and it is how every trace gets found.
 | ------------------- | ------------------------------------------------ |
 | **Repository URL**  | `https://github.com/rdx789/novaops-final-project` |
 | **Access**          | public |
-| **Commit reviewed** | `cbaf48e099dcc6f6d853d5e098378ab564d3d28c` *(the code that produced the traces in section 5. Later commits add documentation and the Lesson 14 packaging; they also add an optional gateway backend to `agent/models.py` and `forced_tool.py`, a `/health` route and a `caller_group` tool to `server/server.py`. The Bedrock path the traces used is the default and was not changed.)* |
+| **Commit reviewed** | `cbaf48e099dcc6f6d853d5e098378ab564d3d28c` *(the code that produced the traces in section 5. Later commits add documentation and the Lesson 14 packaging; they also add an optional gateway backend to `agent/models.py` and `forced_tool.py`, a `/health` route and a `caller_group` tool to `server/server.py`, and a citation fix: when a reply has no inline `[E#]` marker but the model listed real evidence ids in `citations`, `agent/answer.py` (`cite_from_field`) and `agent/graph.py` attach them instead of falling back to raw excerpts. The Bedrock path the traces used is the default and was not changed.)* |
 
 ## 2. Langfuse
 

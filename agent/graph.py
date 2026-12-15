@@ -336,6 +336,8 @@ def build_graph(tools: dict, *, lookup_manager, lookup_employee, checkpointer, m
                 answer = pending_answer(state)
             elif distilled and state["evidence"]:
                 answer, cited = read.render(distilled["answer"], state["evidence"])
+                if not cited:  # no inline marker: accept the ids the model listed in `citations`, if they are real
+                    answer, cited = read.cite_from_field(answer, distilled.get("citations", []), state["evidence"])
                 if not cited:
                     answer = read.extractive_fallback(state["evidence"], distilled.get("gaps", []))
                 else:

@@ -206,6 +206,14 @@ def render(answer: str, evidence: list[dict]) -> tuple[str, list[str]]:
     return MARKER.sub(swap, answer).strip(), list(dict.fromkeys(cited))
 
 
+def cite_from_field(text: str, citations: list[str], evidence: list[dict]) -> tuple[str, list[str]]:
+    """The model sometimes lists its sources in `citations` but writes no [E#] marker in the text. Those ids still
+    point at real evidence, so attach them at the end instead of discarding a correct reply. Unknown ids are ignored."""
+    refs = {e["id"]: e["ref"] for e in evidence}
+    ids = list(dict.fromkeys(i for i in citations if i in refs))
+    return (text + "".join(f" [{refs[i]}]" for i in ids)).strip(), ids
+
+
 SOURCE_TAG = re.compile(r"\s*\[([A-Za-z0-9_./:#=,&-]{3,})\]")
 
 
