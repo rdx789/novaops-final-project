@@ -33,7 +33,7 @@ and it is how every trace gets found.
 
 | Optional stage | Done | Evidence |
 | ------------------------------- | -------- | -------- |
-| Lesson 12 — loop engineering     | yes / no | |
+| Lesson 12 — loop engineering     | yes | Done by hand (Path B): baseline, 19 rounds each with a written prediction, round 18 kept (3 pairs vs round 15 and vs round 11), round 19 rejected. Journal, code, tests and measurement logs: <https://github.com/rdx789/AI-Folder/tree/master/12-Eval-Loop-Engineering> (start with `HOMEWORK.md`). Its Langfuse projects are private; the numbers are in `measure.log` and `plan_log.jsonl` in that folder. |
 | Lesson 14 — packaging and deploy | yes (optional, +5) | HTTP API (`api/`), Renewal worker (`worker/`), `Dockerfile` with four images, `compose.yaml`, one-alias LiteLLM gateway. Built and run locally with Docker Compose; not deployed to a cloud. Evidence in section 4. |
 
 **Running it with Docker.** Needs Docker with Compose v2, and a `.env` (copy `.env.example`) holding your own AWS keys
